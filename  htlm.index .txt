@@ -1,0 +1,2781 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahel Market | Marketplace Multi-Marques & Paiement Électronique au Tchad</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            jumia: {
+              orange: '#f68b1e',
+              orangeDark: '#e0760c',
+              dark: '#111827',
+              light: '#f5f5f5',
+              emerald: '#10b981',
+              gold: '#f59e0b'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Animations continues (Marquee, Typewriter, Pulsations, Flottement) */
+    @keyframes marqueeAnim {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeAnim 34s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes blinkCaret {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typewriter-cursor::after {
+      content: '|';
+      color: #f68b1e;
+      font-weight: 900;
+      margin-left: 3px;
+      animation: blinkCaret 0.75s infinite;
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float-wa {
+      animation: floatBadge 3s ease-in-out infinite;
+    }
+
+    @keyframes pulseOrange {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(246, 139, 30, 0.5); }
+      50% { box-shadow: 0 0 0 10px rgba(246, 139, 30, 0); }
+    }
+    .btn-pulse {
+      animation: pulseOrange 2.4s infinite;
+    }
+
+    @keyframes cardPopIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .product-card-anim {
+      animation: cardPopIn 0.3s ease-out forwards;
+    }
+
+    /* Barres de défilement personnalisées */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #f5f5f5; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #f68b1e; }
+
+    /* Styles d'impression dédiés au Reçu Officiel */
+    @media print {
+      body * { visibility: hidden !important; }
+      #receiptModal, #receiptPrintableArea, #receiptPrintableArea * {
+        visibility: visible !important;
+      }
+      #receiptModal {
+        position: absolute !important;
+        inset: 0 !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      #receiptPrintableArea {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: 1px solid #d1d5db !important;
+        margin: 0 !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-jumia-light text-gray-900 font-sans antialiased selection:bg-jumia-orange selection:text-white">
+
+  <!-- ==================== 1. BANDEAU SUPÉRIEUR DÉFILANT (MARQUEE ANIMÉ) ==================== -->
+  <div class="bg-jumia-dark text-white text-xs sm:text-sm py-2 overflow-hidden border-b border-gray-800 relative z-40">
+    <div class="marquee-track flex items-center gap-10 whitespace-nowrap font-medium">
+      <span class="flex items-center gap-2">
+        <span class="bg-jumia-orange text-white text-[10px] font-black px-2 py-0.5 rounded uppercase">TCHAD 🇹🇩</span>
+        Bienvenue sur <strong>Sahel Market</strong> — Livraison rapide à N'Djamena & dans toutes les provinces du Tchad !
+      </span>
+      <span class="text-jumia-gold">★</span>
+      <span class="flex items-center gap-2">
+        <i class="fab fa-whatsapp text-jumia-emerald text-base"></i>
+        Commandez en direct sur WhatsApp :
+        <a href="https://wa.me/23590347647" target="_blank" class="underline hover:text-jumia-orange font-bold">+235 90 34 76 47</a> /
+        <a href="https://wa.me/23562508787" target="_blank" class="underline hover:text-jumia-orange font-bold">+235 62 50 87 87</a>
+      </span>
+      <span class="text-jumia-gold">★</span>
+      <span class="flex items-center gap-2">
+        <i class="fas fa-bolt text-jumia-orange"></i>
+        Toutes les marques : Habits, Montres de luxe, Sacs, Maison & Matériaux de Construction !
+      </span>
+      <span class="text-jumia-gold">★</span>
+      <span class="flex items-center gap-2">
+        <i class="fas fa-shield-alt text-jumia-emerald"></i>
+        Paiement Électronique Sécurisé : Airtel Money, Moov Money, Carte Visa/MC ou Cash à la livraison.
+      </span>
+      <!-- Boucle continue -->
+      <span class="text-jumia-gold">★</span>
+      <span class="flex items-center gap-2">
+        <span class="bg-jumia-orange text-white text-[10px] font-black px-2 py-0.5 rounded uppercase">TCHAD 🇹🇩</span>
+        Bienvenue sur <strong>Sahel Market</strong> — WhatsApp Officiel :
+        <a href="https://wa.me/23590347647" target="_blank" class="underline hover:text-jumia-orange font-bold">+235 90 34 76 47</a> /
+        <a href="https://wa.me/23562508787" target="_blank" class="underline hover:text-jumia-orange font-bold">+235 62 50 87 87</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- ==================== 2. HEADER PRINCIPAL STYLE JUMIA ==================== -->
+  <header class="bg-white shadow-sm sticky top-0 z-30 border-b border-gray-200">
+    <!-- Sous-barre rapide Contacts WhatsApp & Bascule Mode Admin -->
+    <div class="bg-orange-50 border-b border-orange-100">
+      <div class="max-w-7xl mx-auto px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="openAdminModal('add')"
+            class="inline-flex items-center gap-1.5 font-extrabold text-jumia-orange hover:text-jumia-orangeDark transition cursor-pointer"
+          >
+            <i class="fas fa-cogs"></i>
+            <span>Espace Admin / Produits</span>
+          </button>
+          <span class="text-gray-300 hidden sm:inline">|</span>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-semibold text-gray-700">
+            <input type="checkbox" id="quickAdminEditToggle" onchange="toggleQuickEditMode(this.checked)" class="accent-jumia-orange w-3.5 h-3.5 rounded" />
+            <span>Mode Édition Rapide sur les cartes</span>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 font-bold">
+          <span class="hidden md:inline text-gray-500 font-medium">WhatsApp Tchad :</span>
+          <a href="https://wa.me/23590347647" target="_blank" class="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-800 bg-emerald-100/80 px-2.5 py-0.5 rounded-full transition">
+            <i class="fab fa-whatsapp"></i> +23590347647
+          </a>
+          <a href="https://wa.me/23562508787" target="_blank" class="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-800 bg-emerald-100/80 px-2.5 py-0.5 rounded-full transition">
+            <i class="fab fa-whatsapp"></i> +23562508787
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barre Principale : Logo SVG sur mesure + Recherche + Actions -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Logo SVG sur mesure Sahel Market -->
+      <a href="#top" onclick="resetAllFilters()" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-jumia-dark flex items-center justify-center shadow-md group-hover:scale-105 transition-transform border border-orange-500/40">
+          <!-- SVG Logo : Soleil stylisé du Sahel + Étoile + Panier moderne -->
+          <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Rayons et Soleil du Sahel -->
+            <circle cx="32" cy="21" r="9.5" fill="url(#sahelSunGrad)" />
+            <path d="M32 5L34 10.5L39.5 9L37 14L42 17.5L36.5 19.5L38 25L32.5 22L28.5 26.5L27.5 21L22 22L25 17L20 13.5L25.5 12L25 6.5L30 10L32 5Z" fill="#f59e0b" opacity="0.45"/>
+            <!-- Étoile brillante du Sahel -->
+            <polygon points="48,10 49.5,13.5 53,14 50.2,16.5 51,20 48,18.2 45,20 45.8,16.5 43,14 46.5,13.5" fill="#10b981"/>
+            <!-- Panier e-commerce moderne -->
+            <path d="M13 26H19.5L24.5 44.5H45.5L50.5 30H22" stroke="#f68b1e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M23 36H47" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+            <circle cx="26.5" cy="51.5" r="3.5" fill="#10b981"/>
+            <circle cx="43.5" cy="51.5" r="3.5" fill="#f68b1e"/>
+            <defs>
+              <linearGradient id="sahelSunGrad" x1="22" y1="11" x2="42" y2="31" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f59e0b"/>
+                <stop offset="1" stop-color="#f68b1e"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="leading-none">
+          <div class="flex items-center gap-1">
+            <span class="text-xl sm:text-2xl font-black tracking-tight text-jumia-dark">SAHEL</span>
+            <span class="text-xl sm:text-2xl font-black tracking-tight text-jumia-orange">MARKET</span>
+          </div>
+          <span class="text-[10px] sm:text-[11px] font-extrabold text-emerald-600 uppercase tracking-wider">
+            Tchad 🇹🇩 • Tout en 1 Clic
+          </span>
+        </div>
+      </a>
+
+      <!-- Barre de Recherche Instantanée -->
+      <form onsubmit="handleSearchForm(event)" class="order-3 lg:order-2 w-full lg:flex-1 lg:max-w-xl xl:max-w-2xl flex items-center gap-2">
+        <div class="relative flex-1">
+          <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="applyFilters()"
+            placeholder="Rechercher un produit, une marque (Nike, Rolex, Dangote, Zara, Samsung...)"
+            class="w-full pl-10 pr-9 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:bg-white focus:outline-none focus:border-jumia-orange focus:ring-2 focus:ring-orange-200 transition"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            onclick="clearSearchInput()"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-1"
+            title="Effacer"
+          >
+            <i class="fas fa-times-circle"></i>
+          </button>
+        </div>
+        <button
+          type="submit"
+          class="bg-jumia-orange hover:bg-jumia-orangeDark text-white font-extrabold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-lg shadow-xs uppercase tracking-wide transition shrink-0"
+        >
+          Rechercher
+        </button>
+      </form>
+
+      <!-- Boutons d'Action Header : Espace Admin, Favoris, Reçus, Panier -->
+      <div class="order-2 lg:order-3 flex items-center gap-1.5 sm:gap-2">
+        <!-- Bouton Espace Admin / Produits -->
+        <button
+          type="button"
+          onclick="openAdminModal('add')"
+          class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-lg bg-jumia-orange hover:bg-jumia-orangeDark text-white font-extrabold text-xs sm:text-sm shadow-xs transition"
+          title="Ajouter, modifier ou supprimer des produits"
+        >
+          <i class="fas fa-plus-circle"></i>
+          <span class="hidden sm:inline">+ Ajouter / Modifier</span>
+          <span class="sm:hidden">Admin</span>
+        </button>
+
+        <!-- Bouton Favoris -->
+        <button
+          type="button"
+          onclick="openWishlistModal()"
+          class="flex items-center gap-1.5 px-2.5 py-2 rounded-lg hover:bg-orange-50 text-gray-700 hover:text-jumia-orange font-bold text-xs sm:text-sm transition relative"
+          title="Ma liste d'envies"
+        >
+          <i class="fas fa-heart text-base text-red-500"></i>
+          <span class="hidden xl:inline">Favoris</span>
+          <span id="wishlistBadge" class="bg-red-500 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+
+        <!-- Bouton Mes Reçus -->
+        <button
+          type="button"
+          onclick="openOrdersHistoryModal()"
+          class="flex items-center gap-1.5 px-2.5 py-2 rounded-lg hover:bg-orange-50 text-gray-700 hover:text-jumia-orange font-bold text-xs sm:text-sm transition relative"
+          title="Mes reçus officiels"
+        >
+          <i class="fas fa-receipt text-base text-jumia-orange"></i>
+          <span class="hidden xl:inline">Reçus</span>
+          <span id="ordersBadge" class="hidden bg-jumia-dark text-white text-[10px] font-black px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+
+        <!-- Bouton Panier -->
+        <button
+          type="button"
+          onclick="toggleCartDrawer(true)"
+          class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg bg-jumia-dark hover:bg-gray-800 text-white font-extrabold text-xs sm:text-sm shadow-sm transition relative"
+        >
+          <div class="relative">
+            <i class="fas fa-shopping-cart text-base text-jumia-orange"></i>
+            <span id="cartBadge" class="absolute -top-2.5 -right-2.5 bg-jumia-orange text-white text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+          </div>
+          <span class="hidden sm:inline ml-1">Panier</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 3. CONTENU PRINCIPAL ==================== -->
+  <main id="top" class="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-6">
+
+    <!-- SECTION HERO STYLE JUMIA : MENU CATÉGORIES + CARROUSEL TYPEWRITER + PRÉSENTATION TCHAD -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Colonne Gauche : Menu Rayons (Desktop) -->
+      <aside class="hidden lg:flex lg:col-span-3 bg-white rounded-xl shadow-xs border border-gray-200/80 p-3 flex-col justify-between">
+        <div>
+          <div class="px-3 py-1.5 text-[11px] font-black uppercase tracking-wider text-gray-400 flex items-center justify-between">
+            <span>Catégories</span>
+            <span class="text-jumia-orange">100% Marques</span>
+          </div>
+          <nav id="desktopCategoriesList" class="space-y-1 mt-1">
+            <!-- Injecté par JS -->
+          </nav>
+        </div>
+
+        <div class="mt-3 p-3 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white text-xs space-y-1">
+          <div class="font-extrabold flex items-center gap-1.5">
+            <i class="fas fa-shipping-fast"></i> Livraison Partout au Tchad
+          </div>
+          <p class="text-emerald-100 leading-relaxed text-[11px]">
+            N'Djamena, Moundou, Sarh, Abéché, Doba, Kélo, Pala & toutes les villes.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Colonne Centrale : Carrousel Hero Interactif avec Typewriter -->
+      <div class="lg:col-span-6 relative rounded-xl overflow-hidden shadow-md bg-gradient-to-br from-jumia-dark via-gray-900 to-orange-950 text-white min-h-[300px] sm:min-h-[350px] flex flex-col justify-between p-5 sm:p-7">
+        <div class="absolute -right-14 -top-14 w-60 h-60 rounded-full bg-jumia-orange/25 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-12 -bottom-12 w-52 h-52 rounded-full bg-jumia-emerald/20 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 space-y-3">
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-xs border border-white/15 px-3 py-1 rounded-full text-xs font-extrabold text-jumia-gold">
+            <span class="w-2 h-2 rounded-full bg-jumia-emerald animate-ping"></span>
+            <span id="heroSlideTag">MARKETPLACE N°1 AU TCHAD 🇹🇩</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl font-black leading-tight tracking-tight">
+            Sahel Market :<br />
+            <span id="heroTypewriterText" class="text-jumia-orange typewriter-cursor">Toutes vos marques au Tchad</span>
+          </h1>
+
+          <p id="heroSlideDesc" class="text-xs sm:text-sm text-gray-200 max-w-lg leading-relaxed">
+            Habits tendance, montres de luxe, sacs élégants, équipements de maison, matériaux de construction et électronique livrés rapidement chez vous.
+          </p>
+        </div>
+
+        <!-- Boutons CTA Hero & Contrôles Carrousel -->
+        <div class="relative z-10 pt-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a
+              href="#catalogueSection"
+              class="bg-jumia-orange hover:bg-jumia-orangeDark text-white font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg btn-pulse transition flex items-center gap-2"
+            >
+              <span>Découvrir les Produits</span>
+              <i class="fas fa-arrow-down"></i>
+            </a>
+            <button
+              type="button"
+              onclick="openAdminModal('add')"
+              class="bg-white/15 hover:bg-white/25 backdrop-blur-xs text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl border border-white/20 transition flex items-center gap-1.5"
+            >
+              <i class="fas fa-edit text-jumia-gold"></i>
+              <span>Gérer / Modifier</span>
+            </button>
+          </div>
+
+          <!-- Flèches & Points du carrousel -->
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="prevHeroSlide()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-jumia-orange flex items-center justify-center transition" aria-label="Précédent">
+              <i class="fas fa-chevron-left text-xs"></i>
+            </button>
+            <div id="heroDotsContainer" class="flex items-center gap-1.5"></div>
+            <button type="button" onclick="nextHeroSlide()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-jumia-orange flex items-center justify-center transition" aria-label="Suivant">
+              <i class="fas fa-chevron-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonne Droite : Description Officielle Tchad & WhatsApp + Ventes Flash -->
+      <div class="lg:col-span-3 flex flex-col gap-4">
+        <!-- Carte Description Officielle & Contacts WhatsApp -->
+        <div class="bg-white rounded-xl shadow-xs border border-gray-200/80 p-4 flex-1 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-black uppercase tracking-wider text-jumia-orange bg-orange-50 px-2.5 py-0.5 rounded">
+                Sahel Market • Tchad
+              </span>
+              <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Disponible
+              </span>
+            </div>
+            <p class="text-xs text-gray-700 leading-relaxed">
+              Bienvenue sur <strong>Sahel Market</strong>, votre boutique e-commerce de référence au Tchad ! Nous livrons toutes les grandes marques : habits, montres de luxe, sacs, équipements de maison, matériaux de construction et bien d'autres partout au Tchad. <strong>Je suis au Tchad, mon WhatsApp c'est +23590347647 / +23562508787.</strong>
+            </p>
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t border-gray-100 space-y-1.5">
+            <a
+              href="https://wa.me/23590347647?text=Bonjour%20Sahel%20Market%20Tchad%20!%20Je%20souhaite%20commander%20un%20article."
+              target="_blank"
+              class="w-full flex items-center justify-between bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-3 py-2 rounded-lg transition shadow-2xs"
+            >
+              <span class="flex items-center gap-2"><i class="fab fa-whatsapp text-base"></i> +235 90 34 76 47</span>
+              <span class="text-[10px] bg-white/20 px-1.5 py-0.5 rounded">WhatsApp 1</span>
+            </a>
+            <a
+              href="https://wa.me/23562508787?text=Bonjour%20Sahel%20Market%20Tchad%20!%20J'ai%20besoin%20d'informations."
+              target="_blank"
+              class="w-full flex items-center justify-between bg-jumia-dark hover:bg-gray-800 text-white text-xs font-extrabold px-3 py-2 rounded-lg transition shadow-2xs"
+            >
+              <span class="flex items-center gap-2"><i class="fab fa-whatsapp text-base text-jumia-emerald"></i> +235 62 50 87 87</span>
+              <span class="text-[10px] bg-white/15 px-1.5 py-0.5 rounded">WhatsApp 2</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Carte Compte à Rebours Ventes Flash -->
+        <div class="bg-gradient-to-r from-red-600 to-jumia-orange rounded-xl shadow-xs p-3.5 text-white">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-black text-xs sm:text-sm flex items-center gap-1.5">
+              <i class="fas fa-bolt text-yellow-300"></i> VENTES FLASH TCHAD
+            </span>
+            <span class="text-[10px] font-bold bg-black/25 px-2 py-0.5 rounded">EN COURS</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-black/30 rounded-lg py-1.5">
+              <div id="flashHours" class="text-base font-black">06</div>
+              <div class="text-[9px] uppercase text-orange-100">Heures</div>
+            </div>
+            <div class="bg-black/30 rounded-lg py-1.5">
+              <div id="flashMinutes" class="text-base font-black">45</div>
+              <div class="text-[9px] uppercase text-orange-100">Minutes</div>
+            </div>
+            <div class="bg-black/30 rounded-lg py-1.5">
+              <div id="flashSeconds" class="text-base font-black">30</div>
+              <div class="text-[9px] uppercase text-orange-100">Secondes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SECTION CATALOGUE MULTI-MARQUES ==================== -->
+    <section id="catalogueSection" class="space-y-4">
+      <!-- Pilules de catégories horizontales cliquables -->
+      <div class="bg-white rounded-xl shadow-xs border border-gray-200/80 p-3">
+        <div id="categoryPillsBar" class="flex items-center gap-2 overflow-x-auto pb-1">
+          <!-- Injecté par JS -->
+        </div>
+      </div>
+
+      <!-- Barre d'outils : Titre, Compteur, Filtre Marque, Tri & Bouton Admin -->
+      <div class="bg-white rounded-xl shadow-xs border border-gray-200/80 p-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="w-1.5 h-6 bg-jumia-orange rounded-full"></span>
+          <h2 id="catalogueHeading" class="text-base sm:text-lg font-black text-jumia-dark">
+            Tous nos Produits Multi-Marques
+          </h2>
+          <span id="catalogueCountBadge" class="bg-orange-100 text-jumia-orange text-xs font-black px-2.5 py-0.5 rounded-full">
+            16 articles
+          </span>
+          <button
+            type="button"
+            onclick="openAdminModal('manage')"
+            class="text-xs font-extrabold text-jumia-dark hover:text-jumia-orange bg-gray-100 hover:bg-orange-50 px-3 py-1 rounded-lg border border-gray-200 transition inline-flex items-center gap-1.5"
+          >
+            <i class="fas fa-pen-to-square text-jumia-orange"></i>
+            <span>Modifier les produits</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <!-- Filtre Marque -->
+          <select
+            id="brandFilterSelect"
+            onchange="applyFilters()"
+            class="flex-1 sm:flex-initial bg-gray-50 border border-gray-300 text-gray-800 text-xs sm:text-sm font-semibold rounded-lg px-3 py-2 focus:outline-none focus:border-jumia-orange"
+          >
+            <option value="ALL">Toutes les marques</option>
+          </select>
+
+          <!-- Tri -->
+          <select
+            id="sortFilterSelect"
+            onchange="applyFilters()"
+            class="flex-1 sm:flex-initial bg-gray-50 border border-gray-300 text-gray-800 text-xs sm:text-sm font-semibold rounded-lg px-3 py-2 focus:outline-none focus:border-jumia-orange"
+          >
+            <option value="featured">Trier : Popularité</option>
+            <option value="price-asc">Prix : Croissant (FCFA)</option>
+            <option value="price-desc">Prix : Décroissant (FCFA)</option>
+            <option value="discount">Plus fortes promotions</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- GRILLE DES 16 PRODUITS (AFFICHAGE IMMÉDIAT GARANTI) -->
+      <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Cartes produits injectées par JS -->
+      </div>
+
+      <!-- État vide si aucun résultat de recherche -->
+      <div id="emptyFilterState" class="hidden bg-white rounded-xl p-10 text-center shadow-xs border border-gray-200 space-y-3">
+        <div class="w-16 h-16 mx-auto rounded-full bg-orange-50 text-jumia-orange flex items-center justify-center text-2xl">
+          <i class="fas fa-box-open"></i>
+        </div>
+        <h3 class="text-lg font-black text-gray-900">Aucun produit ne correspond à ce filtre</h3>
+        <p class="text-xs sm:text-sm text-gray-500 max-w-md mx-auto">
+          Réinitialisez votre recherche pour afficher immédiatement tous les articles disponibles sur Sahel Market.
+        </p>
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="bg-jumia-orange hover:bg-jumia-orangeDark text-white font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition"
+        >
+          Afficher tous les produits
+        </button>
+      </div>
+    </section>
+
+    <!-- BANNIÈRE GARANTIES & PAIEMENT ÉLECTRONIQUE TCHAD -->
+    <section class="bg-white rounded-xl shadow-xs border border-gray-200/80 p-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="flex items-start gap-3 p-3 rounded-xl bg-gray-50">
+          <div class="w-10 h-10 rounded-lg bg-orange-100 text-jumia-orange flex items-center justify-center shrink-0 text-lg">
+            <i class="fas fa-certificate"></i>
+          </div>
+          <div>
+            <h4 class="font-extrabold text-sm text-gray-900">Toutes les Marques</h4>
+            <p class="text-xs text-gray-500 mt-0.5">Habits, montres, sacs, maison & matériaux de construction.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3 rounded-xl bg-gray-50">
+          <div class="w-10 h-10 rounded-lg bg-emerald-100 text-jumia-emerald flex items-center justify-center shrink-0 text-lg">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <div>
+            <h4 class="font-extrabold text-sm text-gray-900">Airtel & Moov Money</h4>
+            <p class="text-xs text-gray-500 mt-0.5">Paiement mobile instantané, carte bancaire ou cash.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3 rounded-xl bg-gray-50">
+          <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 text-lg">
+            <i class="fas fa-file-invoice-dollar"></i>
+          </div>
+          <div>
+            <h4 class="font-extrabold text-sm text-gray-900">Reçu Officiel Immédiat</h4>
+            <p class="text-xs text-gray-500 mt-0.5">Reçu numéroté avec QR Code et export PDF / WhatsApp.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3 rounded-xl bg-gray-50">
+          <div class="w-10 h-10 rounded-lg bg-green-100 text-green-700 flex items-center justify-center shrink-0 text-lg">
+            <i class="fab fa-whatsapp"></i>
+          </div>
+          <div>
+            <h4 class="font-extrabold text-sm text-gray-900">WhatsApp Direct Tchad</h4>
+            <p class="text-xs text-gray-500 mt-0.5">+23590347647 / +23562508787</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 5. FOOTER COMPLET ==================== -->
+  <footer class="bg-jumia-dark text-gray-300 mt-10 border-t-4 border-jumia-orange">
+    <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Description Officielle -->
+      <div class="lg:col-span-2 space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl font-black text-white">SAHEL</span>
+          <span class="text-2xl font-black text-jumia-orange">MARKET</span>
+          <span class="bg-jumia-emerald/20 text-jumia-emerald text-xs font-extrabold px-2 py-0.5 rounded">TCHAD 🇹🇩</span>
+        </div>
+        <p class="text-xs sm:text-sm text-gray-200 leading-relaxed bg-white/5 p-4 rounded-xl border border-white/10">
+          Bienvenue sur <strong>Sahel Market</strong>, votre boutique e-commerce de référence au Tchad ! Nous livrons toutes les grandes marques : habits, montres de luxe, sacs, équipements de maison, matériaux de construction et bien d'autres partout au Tchad. <strong>Je suis au Tchad, mon WhatsApp c'est <a href="https://wa.me/23590347647" target="_blank" class="text-jumia-orange underline">+23590347647</a> / <a href="https://wa.me/23562508787" target="_blank" class="text-jumia-orange underline">+23562508787</a>.</strong>
+        </p>
+      </div>
+
+      <!-- Rayons -->
+      <div class="space-y-2">
+        <h3 class="text-white font-extrabold text-sm uppercase tracking-wider">Nos Rayons</h3>
+        <ul class="space-y-1.5 text-xs sm:text-sm">
+          <li><button type="button" onclick="selectCategory('Habits & Mode'); document.getElementById('catalogueSection').scrollIntoView({behavior:'smooth'});" class="hover:text-jumia-orange transition">Habits & Mode</button></li>
+          <li><button type="button" onclick="selectCategory('Montres & Bijoux'); document.getElementById('catalogueSection').scrollIntoView({behavior:'smooth'});" class="hover:text-jumia-orange transition">Montres & Bijoux</button></li>
+          <li><button type="button" onclick="selectCategory('Sacs & Maroquinerie'); document.getElementById('catalogueSection').scrollIntoView({behavior:'smooth'});" class="hover:text-jumia-orange transition">Sacs & Maroquinerie</button></li>
+          <li><button type="button" onclick="selectCategory('Maison & Électroménager'); document.getElementById('catalogueSection').scrollIntoView({behavior:'smooth'});" class="hover:text-jumia-orange transition">Maison & Électroménager</button></li>
+          <li><button type="button" onclick="selectCategory('Matériaux de Construction'); document.getElementById('catalogueSection').scrollIntoView({behavior:'smooth'});" class="hover:text-jumia-orange transition">Matériaux de Construction</button></li>
+          <li><button type="button" onclick="selectCategory('Électronique & Accessoires'); document.getElementById('catalogueSection').scrollIntoView({behavior:'smooth'});" class="hover:text-jumia-orange transition">Électronique & Accessoires</button></li>
+        </ul>
+      </div>
+
+      <!-- Contacts & Paiements -->
+      <div class="space-y-3">
+        <h3 class="text-white font-extrabold text-sm uppercase tracking-wider">Contacts & Paiements</h3>
+        <div class="space-y-2 text-xs sm:text-sm">
+          <p class="flex items-center gap-2"><i class="fas fa-map-marker-alt text-jumia-orange"></i> N'Djamena, République du Tchad</p>
+          <a href="https://wa.me/23590347647" target="_blank" class="flex items-center gap-2 text-jumia-emerald font-bold hover:underline">
+            <i class="fab fa-whatsapp text-base"></i> +235 90 34 76 47
+          </a>
+          <a href="https://wa.me/23562508787" target="_blank" class="flex items-center gap-2 text-jumia-emerald font-bold hover:underline">
+            <i class="fab fa-whatsapp text-base"></i> +235 62 50 87 87
+          </a>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-[11px] font-bold pt-1">
+          <span class="bg-red-600/20 text-red-400 border border-red-500/30 px-2 py-1 rounded">Airtel Money</span>
+          <span class="bg-blue-600/20 text-blue-400 border border-blue-500/30 px-2 py-1 rounded">Moov Money</span>
+          <span class="bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-1 rounded">Visa / MC</span>
+          <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-1 rounded">Cash Livraison</span>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 py-4 text-center text-xs text-gray-400">
+      © 2026 <strong>Sahel Market Tchad</strong> — Tous droits réservés.
+    </div>
+  </footer>
+
+  <!-- BOUTON FLOTTANT WHATSAPP PERMANENT -->
+  <div class="fixed bottom-5 right-5 z-30 flex flex-col items-end gap-2">
+    <div id="floatingWaMenu" class="hidden bg-white rounded-2xl shadow-2xl border border-gray-200 p-3.5 w-64 space-y-2 mb-1">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+        <span class="text-xs font-black text-gray-900">WhatsApp Sahel Market 🇹🇩</span>
+        <button type="button" onclick="toggleFloatingWaMenu()" class="text-gray-400 hover:text-gray-700 text-xs"><i class="fas fa-times"></i></button>
+      </div>
+      <a href="https://wa.me/23590347647?text=Bonjour%20Sahel%20Market%20Tchad%20!" target="_blank" class="flex items-center justify-between p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-extrabold transition">
+        <span><i class="fab fa-whatsapp mr-1"></i> +235 90 34 76 47</span>
+        <i class="fas fa-external-link-alt text-[10px]"></i>
+      </a>
+      <a href="https://wa.me/23562508787?text=Bonjour%20Sahel%20Market%20Tchad%20!" target="_blank" class="flex items-center justify-between p-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-extrabold transition">
+        <span><i class="fab fa-whatsapp text-emerald-600 mr-1"></i> +235 62 50 87 87</span>
+        <i class="fas fa-external-link-alt text-[10px]"></i>
+      </a>
+    </div>
+
+    <button
+      type="button"
+      onclick="toggleFloatingWaMenu()"
+      class="bg-jumia-emerald hover:bg-emerald-600 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-2xl animate-float-wa transition focus:outline-none"
+      title="Discuter sur WhatsApp (+23590347647 / +23562508787)"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </button>
+  </div>
+
+  <!-- ==================== 6. PANIER LATÉRAL (CART DRAWER) ==================== -->
+  <div id="cartOverlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 hidden"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 bg-jumia-dark text-white flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <i class="fas fa-shopping-bag text-jumia-orange text-xl"></i>
+        <div>
+          <h3 class="font-black text-base">Mon Panier Sahel Market</h3>
+          <p id="cartDrawerCountText" class="text-xs text-gray-400">0 article</p>
+        </div>
+      </div>
+      <button type="button" onclick="toggleCartDrawer(false)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- Sélection zone de livraison -->
+    <div class="bg-orange-50 px-4 py-2.5 border-b border-orange-100 flex items-center justify-between gap-2 text-xs">
+      <span class="font-bold text-gray-700"><i class="fas fa-truck text-jumia-orange mr-1"></i> Livraison :</span>
+      <select id="cartShippingZone" onchange="renderCart()" class="bg-white border border-orange-200 rounded-lg px-2.5 py-1 font-extrabold text-gray-800 focus:outline-none">
+        <option value="ndjamena">N'Djamena (2 000 FCFA)</option>
+        <option value="provinces">Provinces du Tchad (5 000 FCFA)</option>
+        <option value="retrait">Retrait sur place (Gratuit)</option>
+      </select>
+    </div>
+
+    <!-- Liste des articles -->
+    <div id="cartItemsList" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+    <!-- Pied du panier -->
+    <div class="p-4 bg-gray-50 border-t border-gray-200 space-y-3">
+      <div class="space-y-1 text-xs sm:text-sm">
+        <div class="flex justify-between text-gray-600">
+          <span>Sous-total :</span>
+          <span id="cartSubtotalDisplay" class="font-bold text-gray-900">0 FCFA</span>
+        </div>
+        <div class="flex justify-between text-gray-600">
+          <span>Frais de livraison :</span>
+          <span id="cartShippingDisplay" class="font-bold text-gray-900">0 FCFA</span>
+        </div>
+        <div class="flex justify-between text-base font-black text-jumia-dark pt-2 border-t border-gray-200">
+          <span>Total à payer :</span>
+          <span id="cartTotalDisplay" class="text-jumia-orange">0 FCFA</span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="checkoutTriggerBtn"
+        onclick="openCheckoutModal()"
+        class="w-full bg-jumia-orange hover:bg-jumia-orangeDark disabled:opacity-50 disabled:cursor-not-allowed text-white font-black py-3.5 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm uppercase tracking-wide"
+      >
+        <i class="fas fa-lock"></i>
+        <span>Valider & Passer la commande</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== 7. MODALE APERÇU RAPIDE PRODUIT ==================== -->
+  <div id="quickViewModal" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl my-auto">
+      <div class="flex items-center justify-between px-5 py-3.5 bg-gray-50 border-b border-gray-200">
+        <span class="text-xs font-black uppercase tracking-wider text-jumia-orange">Aperçu Rapide Produit</span>
+        <button type="button" onclick="closeQuickViewModal()" class="w-8 h-8 rounded-full hover:bg-gray-200 flex items-center justify-center text-gray-600">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div id="quickViewBody" class="p-5 sm:p-6"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. MODALE LISTE D'ENVIES (FAVORIS) ==================== -->
+  <div id="wishlistModal" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl my-auto">
+      <div class="bg-jumia-dark text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-black text-base flex items-center gap-2">
+          <i class="fas fa-heart text-red-500"></i> Ma Liste d'Envies
+        </h3>
+        <button type="button" onclick="closeWishlistModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div id="wishlistBody" class="p-5 max-h-[70vh] overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 9. MODALE ESPACE ADMINISTRATIF (AJOUTER, MODIFIER, SUPPRIMER) ==================== -->
+  <div id="adminModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl my-auto border border-gray-200">
+      <!-- En-tête Admin -->
+      <div class="bg-jumia-dark text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-jumia-orange flex items-center justify-center text-white text-lg">
+            <i class="fas fa-sliders"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-base sm:text-lg">Espace Administratif — Sahel Market</h3>
+            <p class="text-xs text-gray-300">Ajoutez, modifiez ou supprimez les produits de votre boutique en temps réel</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Onglets Admin -->
+      <div class="bg-gray-100 px-5 pt-3 flex items-center gap-2 border-b border-gray-200">
+        <button
+          type="button"
+          id="adminTabFormBtn"
+          onclick="switchAdminTab('add')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-black bg-white text-jumia-orange border-t border-x border-gray-200 -mb-px transition flex items-center gap-2"
+        >
+          <i class="fas fa-plus-circle" id="adminTabFormIcon"></i>
+          <span id="adminTabFormLabel">Ajouter un Produit</span>
+        </button>
+        <button
+          type="button"
+          id="adminTabListBtn"
+          onclick="switchAdminTab('manage')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-gray-600 hover:text-gray-900 transition flex items-center gap-2"
+        >
+          <i class="fas fa-list-check"></i>
+          <span>Modifier / Gérer les Produits (<span id="adminTotalProductsBadge">16</span>)</span>
+        </button>
+      </div>
+
+      <!-- VUE 1 : FORMULAIRE D'AJOUT & DE MODIFICATION DE PRODUIT -->
+      <form id="adminProductForm" onsubmit="saveAdminProduct(event)" class="p-5 sm:p-6 space-y-4 max-h-[78vh] overflow-y-auto">
+        <input type="hidden" id="editProductId" value="" />
+
+        <!-- Bandeau mode édition actif -->
+        <div id="editingModeBanner" class="hidden bg-amber-50 border border-amber-300 text-amber-900 px-4 py-2.5 rounded-xl flex items-center justify-between text-xs">
+          <span class="font-extrabold flex items-center gap-2">
+            <i class="fas fa-pen text-jumia-orange"></i>
+            Modification en cours : <strong id="editingProductNameLabel">-</strong>
+          </span>
+          <button type="button" onclick="prepareNewProductForm()" class="underline font-bold text-amber-800 hover:text-black">
+            Annuler et passer en mode Ajout
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-extrabold text-gray-700 mb-1">Nom du produit *</label>
+            <input
+              type="text"
+              id="adminProdName"
+              required
+              placeholder="Ex: Montre Rolex Datejust ou Ciment Dangote 50kg"
+              class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-jumia-orange"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-gray-700 mb-1">Marque *</label>
+            <input
+              type="text"
+              id="adminProdBrand"
+              required
+              placeholder="Ex: Nike, Zara, Rolex, Samsung, Dangote Ciment..."
+              class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-jumia-orange"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-extrabold text-gray-700 mb-1">Catégorie *</label>
+            <select
+              id="adminProdCategory"
+              required
+              class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm bg-white focus:outline-none focus:border-jumia-orange"
+            >
+              <option value="Habits & Mode">Habits & Mode</option>
+              <option value="Montres & Bijoux">Montres & Bijoux</option>
+              <option value="Sacs & Maroquinerie">Sacs & Maroquinerie</option>
+              <option value="Maison & Électroménager">Maison & Électroménager</option>
+              <option value="Matériaux de Construction">Matériaux de Construction</option>
+              <option value="Électronique & Accessoires">Électronique & Accessoires</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-gray-700 mb-1">Prix (FCFA) *</label>
+            <input
+              type="number"
+              id="adminProdPrice"
+              min="100"
+              step="50"
+              required
+              placeholder="25000"
+              class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-jumia-orange"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-gray-700 mb-1">Ancien prix barré</label>
+            <input
+              type="number"
+              id="adminProdOldPrice"
+              min="0"
+              step="50"
+              placeholder="35000"
+              class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-jumia-orange"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-gray-700 mb-1">Stock disponible *</label>
+            <input
+              type="number"
+              id="adminProdStock"
+              min="1"
+              value="20"
+              required
+              class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-jumia-orange"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-gray-700 mb-1">Badge Promo (Optionnel)</label>
+            <input
+              type="text"
+              id="adminProdBadge"
+              placeholder="Ex: PROMO, NOUVEAU, TOP"
+              class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-jumia-orange"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-gray-700 mb-1">Options / Tailles</label>
+            <input
+              type="text"
+              id="adminProdVariants"
+              placeholder="Standard, M, L, XL"
+              class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-jumia-orange"
+            />
+          </div>
+        </div>
+
+        <!-- Importation Photo depuis Appareil ou Lien URL -->
+        <div class="p-4 rounded-xl bg-orange-50/70 border border-orange-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-gray-800 uppercase tracking-wider">
+              <i class="fas fa-camera text-jumia-orange mr-1"></i> Photo du Produit (Appareil ou URL)
+            </span>
+            <button type="button" onclick="resetAdminImagePreview()" class="text-[11px] font-bold text-gray-500 hover:text-red-600">
+              Utiliser l'illustration par défaut
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+            <div class="sm:col-span-8 space-y-2">
+              <input
+                type="file"
+                id="adminProdFileInput"
+                accept="image/*"
+                onchange="handleAdminFileSelect(event)"
+                class="w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-extrabold file:bg-jumia-dark file:text-white hover:file:bg-gray-800 cursor-pointer"
+              />
+              <input
+                type="url"
+                id="adminProdUrlInput"
+                oninput="handleAdminUrlInput(this.value)"
+                placeholder="Ou collez le lien https://... de la photo"
+                class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs focus:outline-none focus:border-jumia-orange"
+              />
+            </div>
+
+            <div class="sm:col-span-4 flex justify-center">
+              <div id="adminImagePreviewBox" class="w-28 h-24 rounded-xl bg-white border-2 border-dashed border-gray-300 overflow-hidden flex flex-col items-center justify-center text-center p-1">
+                <i class="fas fa-image text-gray-300 text-2xl"></i>
+                <span class="text-[10px] text-gray-400">Aperçu</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-gray-700 mb-1">Description détaillée *</label>
+          <textarea
+            id="adminProdDescription"
+            rows="2"
+            required
+            placeholder="Décrivez la marque, la qualité et les caractéristiques du produit..."
+            class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-jumia-orange"
+          ></textarea>
+        </div>
+
+        <div class="pt-2 border-t border-gray-100 flex flex-wrap items-center justify-end gap-2.5">
+          <button
+            type="button"
+            onclick="closeAdminModal()"
+            class="px-4 py-2.5 rounded-xl border border-gray-300 text-gray-700 font-bold text-xs sm:text-sm hover:bg-gray-50"
+          >
+            Fermer
+          </button>
+          <button
+            type="submit"
+            id="adminSubmitBtn"
+            class="bg-jumia-emerald hover:bg-emerald-600 text-white font-black text-xs sm:text-sm px-6 py-3 rounded-xl shadow-md transition flex items-center gap-2"
+          >
+            <i class="fas fa-save"></i>
+            <span id="adminSubmitBtnText">Enregistrer le produit</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- VUE 2 : TABLEAU DE GESTION & MODIFICATION DES PRODUITS -->
+      <div id="adminManageListPanel" class="hidden p-5 sm:p-6 space-y-4 max-h-[78vh] overflow-y-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-gray-50 p-3 rounded-xl border border-gray-200">
+          <input
+            type="text"
+            id="adminTableSearch"
+            oninput="renderAdminProductsTable()"
+            placeholder="Filtrer un produit à modifier..."
+            class="px-3 py-1.5 bg-white border border-gray-300 rounded-lg text-xs w-full sm:w-64 focus:outline-none focus:border-jumia-orange"
+          />
+          <button
+            type="button"
+            onclick="restoreDefaultCatalog()"
+            class="text-xs font-extrabold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg border border-red-200 transition"
+          >
+            <i class="fas fa-rotate-left mr-1"></i> Réinitialiser le catalogue par défaut
+          </button>
+        </div>
+
+        <div class="overflow-x-auto border border-gray-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="bg-gray-100 text-gray-600 uppercase text-[11px]">
+              <tr>
+                <th class="py-2.5 px-3">Produit</th>
+                <th class="py-2.5 px-3">Catégorie / Marque</th>
+                <th class="py-2.5 px-3">Prix (FCFA)</th>
+                <th class="py-2.5 px-3 text-center">Stock</th>
+                <th class="py-2.5 px-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTableBody" class="divide-y divide-gray-100 bg-white">
+              <!-- Lignes injectées par JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 10. MODALE FORMULAIRE DE COMMANDE & PAIEMENT ÉLECTRONIQUE ==================== -->
+  <div id="checkoutModal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl my-auto">
+      <div class="bg-jumia-dark text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-jumia-orange flex items-center justify-center text-white font-bold">
+            <i class="fas fa-credit-card"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-base sm:text-lg">Formulaire de Commande & Paiement</h3>
+            <p class="text-xs text-gray-300">Recevez immédiatement votre Reçu Officiel Sahel Market</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeCheckoutModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <form id="checkoutForm" onsubmit="processOrderCheckout(event)" class="p-5 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+        <!-- Informations Client -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-black uppercase tracking-wider text-jumia-orange flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-jumia-orange text-white inline-flex items-center justify-center text-[11px]">1</span>
+            Informations de Livraison au Tchad
+          </h4>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Nom & Prénom complet *</label>
+              <input type="text" id="orderCustName" required placeholder="Ex: Moussa Mahamat Ali" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-jumia-orange" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Téléphone / WhatsApp *</label>
+              <input type="tel" id="orderCustPhone" required placeholder="Ex: +235 66 12 34 56" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-jumia-orange" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Ville de livraison *</label>
+              <select id="orderCustCity" onchange="syncOrderCityShipping()" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm bg-white focus:outline-none focus:border-jumia-orange">
+                <option value="N'Djamena">N'Djamena</option>
+                <option value="Moundou">Moundou</option>
+                <option value="Sarh">Sarh</option>
+                <option value="Abéché">Abéché</option>
+                <option value="Doba">Doba</option>
+                <option value="Kélo">Kélo</option>
+                <option value="Pala">Pala</option>
+                <option value="Koumra">Koumra</option>
+                <option value="Bongor">Bongor</option>
+                <option value="Mongo">Mongo</option>
+                <option value="Faya-Largeau">Faya-Largeau</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Quartier / Adresse précise *</label>
+              <input type="text" id="orderCustAddress" required placeholder="Ex: Quartier Chagoua, Rue..." class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-jumia-orange" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Note de livraison (Optionnel)</label>
+            <input type="text" id="orderCustNote" placeholder="Précisions sur la couleur, taille ou heure de livraison..." class="w-full px-3.5 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-jumia-orange" />
+          </div>
+        </div>
+
+        <!-- Passerelle Paiement Électronique -->
+        <div class="space-y-3 pt-2 border-t border-gray-100">
+          <h4 class="text-xs font-black uppercase tracking-wider text-jumia-orange flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-jumia-orange text-white inline-flex items-center justify-center text-[11px]">2</span>
+            Passerelle de Paiement Électronique
+          </h4>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="cursor-pointer border-2 border-jumia-orange bg-orange-50/40 rounded-xl p-3 flex items-center gap-3 payment-method-card">
+              <input type="radio" name="orderPaymentMethod" value="Airtel Money Tchad" checked onchange="renderPaymentGatewayFields()" class="accent-jumia-orange w-4 h-4" />
+              <div>
+                <div class="font-extrabold text-xs sm:text-sm text-gray-900">Airtel Money Tchad</div>
+                <div class="text-[11px] text-gray-500">Paiement mobile rapide</div>
+              </div>
+            </label>
+
+            <label class="cursor-pointer border-2 border-gray-200 rounded-xl p-3 flex items-center gap-3 payment-method-card">
+              <input type="radio" name="orderPaymentMethod" value="Moov Money Tchad" onchange="renderPaymentGatewayFields()" class="accent-jumia-orange w-4 h-4" />
+              <div>
+                <div class="font-extrabold text-xs sm:text-sm text-gray-900">Moov Money Tchad</div>
+                <div class="text-[11px] text-gray-500">Paiement mobile Flooz / Moov</div>
+              </div>
+            </label>
+
+            <label class="cursor-pointer border-2 border-gray-200 rounded-xl p-3 flex items-center gap-3 payment-method-card">
+              <input type="radio" name="orderPaymentMethod" value="Carte Bancaire (Visa / Mastercard)" onchange="renderPaymentGatewayFields()" class="accent-jumia-orange w-4 h-4" />
+              <div>
+                <div class="font-extrabold text-xs sm:text-sm text-gray-900">Carte Bancaire</div>
+                <div class="text-[11px] text-gray-500">Visa, Mastercard, GIMAC</div>
+              </div>
+            </label>
+
+            <label class="cursor-pointer border-2 border-gray-200 rounded-xl p-3 flex items-center gap-3 payment-method-card">
+              <input type="radio" name="orderPaymentMethod" value="Paiement à la livraison (Cash)" onchange="renderPaymentGatewayFields()" class="accent-jumia-orange w-4 h-4" />
+              <div>
+                <div class="font-extrabold text-xs sm:text-sm text-gray-900">Paiement à la livraison</div>
+                <div class="text-[11px] text-gray-500">En espèces (FCFA) à réception</div>
+              </div>
+            </label>
+          </div>
+
+          <div id="dynamicPaymentGatewayBox" class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-2"></div>
+        </div>
+
+        <!-- Validation Finale -->
+        <div class="bg-jumia-dark text-white rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-xs text-gray-400">Total Net à Payer (FCFA)</p>
+            <p id="checkoutTotalAmount" class="text-xl sm:text-2xl font-black text-jumia-orange">0 FCFA</p>
+          </div>
+          <button
+            type="submit"
+            class="w-full sm:w-auto bg-jumia-emerald hover:bg-emerald-600 text-white font-black text-sm px-6 py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2"
+          >
+            <i class="fas fa-check-circle"></i>
+            <span>Confirmer & Recevoir mon Reçu</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 11. MODALE REÇU OFFICIEL SAHEL MARKET ==================== -->
+  <div id="receiptModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden my-auto">
+      <div class="no-print bg-jumia-dark text-white px-5 py-3.5 flex items-center justify-between">
+        <span class="text-xs sm:text-sm font-extrabold text-jumia-emerald flex items-center gap-2">
+          <i class="fas fa-check-circle"></i> Commande confirmée — Reçu Officiel généré !
+        </span>
+        <button type="button" onclick="closeReceiptModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Zone Imprimable du Reçu -->
+      <div id="receiptPrintableArea" class="p-5 sm:p-8 bg-white text-gray-800 space-y-5">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-5 border-b-2 border-dashed border-gray-200">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-jumia-dark flex items-center justify-center">
+              <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="21" r="9.5" fill="#f68b1e" />
+                <polygon points="48,10 49.5,13.5 53,14 50.2,16.5 51,20 48,18.2 45,20 45.8,16.5 43,14 46.5,13.5" fill="#10b981"/>
+                <path d="M13 26H19.5L24.5 44.5H45.5L50.5 30H22" stroke="#f68b1e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="26.5" cy="51.5" r="3.5" fill="#10b981"/>
+                <circle cx="43.5" cy="51.5" r="3.5" fill="#f68b1e"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-xl font-black text-jumia-dark">SAHEL <span class="text-jumia-orange">MARKET</span></h2>
+              <p class="text-xs text-gray-500 font-semibold">N'Djamena, Tchad 🇹🇩 • Marketplace Multi-Marques</p>
+              <p class="text-xs text-emerald-700 font-extrabold">WhatsApp : +23590347647 / +23562508787</p>
+            </div>
+          </div>
+
+          <div class="sm:text-right">
+            <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-black px-3 py-1 rounded-full uppercase">
+              REÇU OFFICIEL PAYÉ / VALIDÉ
+            </span>
+            <p id="recNum" class="text-base font-black text-gray-900 mt-1.5">#SM-2026-0000</p>
+            <p id="recTimestamp" class="text-xs text-gray-500">-</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-xl border border-gray-100 text-xs">
+          <div class="space-y-1">
+            <p class="font-black text-gray-400 uppercase tracking-wider">Client & Adresse de Livraison :</p>
+            <p id="recClientName" class="text-sm font-black text-gray-900">-</p>
+            <p id="recClientPhone" class="font-bold text-gray-700">-</p>
+            <p id="recClientAddress" class="text-gray-600">-</p>
+            <p id="recClientNote" class="text-gray-500 italic"></p>
+          </div>
+          <div class="space-y-1 sm:text-right">
+            <p class="font-black text-gray-400 uppercase tracking-wider">Informations de Paiement :</p>
+            <p class="font-bold text-gray-800">Canal : <span id="recPayChannel" class="text-jumia-orange">-</span></p>
+            <p class="text-gray-600">Réf. Transaction : <span id="recPayRef" class="font-mono font-bold text-gray-900">-</span></p>
+            <p class="text-gray-600">Monnaie : <span class="font-bold">Franc CFA (XAF)</span></p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b-2 border-gray-200 text-gray-500 uppercase text-[11px]">
+                <th class="py-2 pr-2">Désignation & Marque</th>
+                <th class="py-2 px-2 text-center">Qté</th>
+                <th class="py-2 px-2 text-right">Prix Unit.</th>
+                <th class="py-2 pl-2 text-right">Montant</th>
+              </tr>
+            </thead>
+            <tbody id="recTableBody" class="divide-y divide-gray-100"></tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-4 border-t-2 border-gray-200">
+          <div class="flex items-center gap-3">
+            <div id="recQrBox" class="w-20 h-20 p-1.5 border border-gray-300 rounded-lg bg-white"></div>
+            <div class="text-[11px] text-gray-500 max-w-[200px]">
+              <p class="font-extrabold text-gray-800">QR Code de Vérification</p>
+              <p>Authentifié par Sahel Market Tchad. Conservez ce reçu pour la livraison.</p>
+            </div>
+          </div>
+
+          <div class="w-full sm:w-64 space-y-1.5 text-xs sm:text-sm">
+            <div class="flex justify-between text-gray-600">
+              <span>Sous-total :</span>
+              <span id="recSub" class="font-bold">0 FCFA</span>
+            </div>
+            <div class="flex justify-between text-gray-600">
+              <span>Livraison :</span>
+              <span id="recShip" class="font-bold">0 FCFA</span>
+            </div>
+            <div class="flex justify-between text-base sm:text-lg font-black text-jumia-dark pt-2 border-t border-gray-200">
+              <span>TOTAL :</span>
+              <span id="recGrandTotal" class="text-jumia-orange">0 FCFA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boutons d'action Reçu -->
+      <div class="no-print bg-gray-50 px-5 py-4 border-t border-gray-200 flex flex-wrap items-center justify-between gap-2.5">
+        <button
+          type="button"
+          onclick="window.print()"
+          class="flex-1 sm:flex-initial bg-jumia-dark hover:bg-gray-800 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 transition"
+        >
+          <i class="fas fa-print"></i>
+          <span>Imprimer / Télécharger PDF</span>
+        </button>
+
+        <a
+          id="recWaDirectLink"
+          href="#"
+          target="_blank"
+          class="flex-1 sm:flex-initial bg-jumia-emerald hover:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 transition shadow-sm"
+        >
+          <i class="fab fa-whatsapp text-base"></i>
+          <span>Envoyer le reçu sur WhatsApp</span>
+        </a>
+
+        <button
+          type="button"
+          onclick="closeReceiptModal()"
+          class="w-full sm:w-auto bg-jumia-orange hover:bg-jumia-orangeDark text-white font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition"
+        >
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 12. MODALE HISTORIQUE DES REÇUS ==================== -->
+  <div id="ordersHistoryModal" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl my-auto">
+      <div class="bg-jumia-dark text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-black text-base flex items-center gap-2">
+          <i class="fas fa-receipt text-jumia-orange"></i> Mes Reçus Officiels
+        </h3>
+        <button type="button" onclick="closeOrdersHistoryModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div id="ordersHistoryBody" class="p-5 max-h-[70vh] overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBanner" class="fixed bottom-22 left-1/2 -translate-x-1/2 z-50 bg-jumia-dark text-white px-4 py-2.5 rounded-full shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300">
+    <i class="fas fa-check-circle text-jumia-emerald"></i>
+    <span id="toastText">Action effectuée</span>
+  </div>
+
+  <!-- ==================== 13. MOTEUR JAVASCRIPT COMPLET & RÉSILIENCE ==================== -->
+  <script>
+    const STORAGE_KEYS = {
+      PRODUCTS: 'sahel_market_products_v3',
+      CART: 'sahel_market_cart_v3',
+      WISHLIST: 'sahel_market_wishlist_v3',
+      ORDERS: 'sahel_market_orders_v3'
+    };
+
+    const CATEGORIES = [
+      { id: 'ALL', label: 'Tout voir', icon: 'fa-border-all' },
+      { id: 'Habits & Mode', label: 'Habits & Mode', icon: 'fa-shirt' },
+      { id: 'Montres & Bijoux', label: 'Montres & Bijoux', icon: 'fa-clock' },
+      { id: 'Sacs & Maroquinerie', label: 'Sacs & Maroquinerie', icon: 'fa-bag-shopping' },
+      { id: 'Maison & Électroménager', label: 'Maison & Électroménager', icon: 'fa-couch' },
+      { id: 'Matériaux de Construction', label: 'Matériaux de Construction', icon: 'fa-trowel-bricks' },
+      { id: 'Électronique & Accessoires', label: 'Électronique & Accessoires', icon: 'fa-mobile-screen-button' }
+    ];
+
+    // Illustrations SVG vectorielles nettes et 100% hors-ligne pour chaque famille de produit
+    function buildProductSvg(kind, c1, c2) {
+      const svgs = {
+        jacket: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#f8fafc"/><path d="M78 36 L104 24 L120 48 L136 24 L162 36 L180 150 L146 154 L138 86 L132 156 L108 156 L102 86 L94 154 L60 150 Z" fill="${c1}"/><polygon points="112,38 128,38 123,86 117,86" fill="${c2}"/><circle cx="120" cy="100" r="3" fill="#fff"/><circle cx="120" cy="116" r="3" fill="#fff"/></svg>`,
+        sneaker: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#f1f5f9"/><path d="M40 120 Q54 78 102 74 L138 56 L176 94 Q202 100 202 126 L40 126 Z" fill="${c1}"/><rect x="38" y="122" width="166" height="14" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/><path d="M90 86 L142 106" stroke="${c2}" stroke-width="7" stroke-linecap="round"/></svg>`,
+        boubou: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#fffbeb"/><path d="M62 34 Q120 22 178 34 L194 148 L154 148 L154 160 L86 160 L86 148 L46 148 Z" fill="${c1}"/><path d="M102 32 L120 76 L138 32" stroke="${c2}" stroke-width="6" fill="none"/><rect x="110" y="74" width="20" height="42" rx="4" stroke="${c2}" stroke-width="3" fill="none"/></svg>`,
+        watch: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#f8fafc"/><rect x="103" y="16" width="34" height="148" rx="5" fill="#334155"/><circle cx="120" cy="90" r="40" fill="${c2}"/><circle cx="120" cy="90" r="33" fill="${c1}"/><line x1="120" y1="90" x2="120" y2="68" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><line x1="120" y1="90" x2="138" y2="90" stroke="${c2}" stroke-width="3" stroke-linecap="round"/></svg>`,
+        smartwatch: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#ecfdf5"/><rect x="100" y="16" width="40" height="148" rx="10" fill="${c2}"/><rect x="86" y="50" width="68" height="80" rx="16" fill="#111827" stroke="${c1}" stroke-width="3.5"/><text x="120" y="88" text-anchor="middle" fill="#10b981" font-size="16" font-weight="900" font-family="sans-serif">10:30</text><text x="120" y="108" text-anchor="middle" fill="#f68b1e" font-size="9" font-weight="bold" font-family="sans-serif">SAHEL PRO</text></svg>`,
+        bag: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#fff7ed"/><path d="M90 62 C90 32, 150 32, 150 62" stroke="${c2}" stroke-width="7" fill="none"/><polygon points="66,62 174,62 186,150 54,150" fill="${c1}"/><rect x="110" y="86" width="20" height="14" rx="3" fill="${c2}"/></svg>`,
+        luggage: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#f1f5f9"/><rect x="104" y="18" width="32" height="24" rx="4" stroke="#1e293b" stroke-width="4" fill="none"/><rect x="76" y="40" width="88" height="112" rx="16" fill="${c1}"/><line x1="98" y1="40" x2="98" y2="152" stroke="${c2}" stroke-width="4"/><line x1="142" y1="40" x2="142" y2="152" stroke="${c2}" stroke-width="4"/><circle cx="92" cy="158" r="6" fill="#111827"/><circle cx="148" cy="158" r="6" fill="#111827"/></svg>`,
+        sofa: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#f8fafc"/><rect x="42" y="60" width="156" height="52" rx="12" fill="${c1}"/><rect x="30" y="84" width="22" height="50" rx="7" fill="${c2}"/><rect x="188" y="84" width="22" height="50" rx="7" fill="${c2}"/><rect x="52" y="108" width="136" height="26" rx="5" fill="${c2}"/></svg>`,
+        fridge: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#f0fdf4"/><rect x="76" y="22" width="88" height="136" rx="10" fill="${c1}" stroke="#94a3b8" stroke-width="2.5"/><line x1="76" y1="76" x2="164" y2="76" stroke="#94a3b8" stroke-width="2.5"/><rect x="88" y="40" width="6" height="24" rx="3" fill="${c2}"/><rect x="88" y="92" width="6" height="34" rx="3" fill="${c2}"/></svg>`,
+        cement: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#f1f5f9"/><rect x="66" y="28" width="108" height="124" rx="10" fill="${c1}" stroke="#94a3b8" stroke-width="2.5"/><rect x="66" y="64" width="108" height="44" fill="${c2}"/><text x="120" y="90" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="900" font-family="sans-serif">CIMENT 42.5</text><text x="120" y="130" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="800" font-family="sans-serif">50 KG • TCHAD</text></svg>`,
+        drill: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#ecfeff"/><rect x="62" y="54" width="92" height="42" rx="10" fill="${c1}"/><rect x="154" y="66" width="38" height="18" rx="4" fill="#334155"/><rect x="86" y="96" width="26" height="48" rx="6" fill="${c2}"/></svg>`,
+        rebar: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#f8fafc"/><line x1="42" y1="142" x2="174" y2="32" stroke="${c1}" stroke-width="11" stroke-linecap="round"/><line x1="66" y1="148" x2="198" y2="38" stroke="${c2}" stroke-width="11" stroke-linecap="round"/><line x1="90" y1="154" x2="212" y2="54" stroke="${c1}" stroke-width="11" stroke-linecap="round"/></svg>`,
+        phone: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#f8fafc"/><rect x="82" y="20" width="76" height="140" rx="14" fill="#111827"/><rect x="88" y="30" width="64" height="118" rx="8" fill="${c1}"/><circle cx="120" cy="48" r="12" fill="${c2}"/></svg>`,
+        solar: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#fefce8"/><polygon points="52,132 82,50 188,50 158,132" fill="${c1}" stroke="#111827" stroke-width="3.5"/><line x1="67" y1="91" x2="173" y2="91" stroke="#93c5fd" stroke-width="2.5"/><line x1="120" y1="50" x2="105" y2="132" stroke="#93c5fd" stroke-width="2.5"/><circle cx="48" cy="40" r="16" fill="${c2}"/></svg>`
+      };
+      return svgs[kind] || svgs.jacket;
+    }
+
+    // 16 PRODUITS RICHES MULTI-MARQUES PAR DÉFAUT
+    const INITIAL_PRODUCTS = [
+      {
+        id: 101,
+        name: "Costume Homme Coupe Slim Prestige 3 Pièces",
+        brand: "Zara",
+        category: "Habits & Mode",
+        price: 65000,
+        oldPrice: 85000,
+        stock: 18,
+        badge: "-24%",
+        variants: ["Taille M", "Taille L", "Taille XL", "Taille XXL"],
+        svgKind: "jacket",
+        c1: "#111827",
+        c2: "#f68b1e",
+        description: "Costume 3 pièces haute couture en tissu léger et respirant adapté au climat du Tchad. Idéal pour mariages et réunions officielles."
+      },
+      {
+        id: 102,
+        name: "Baskets Air Max Pulse Running Edition",
+        brand: "Nike",
+        category: "Habits & Mode",
+        price: 38000,
+        oldPrice: 50000,
+        stock: 25,
+        badge: "-24%",
+        variants: ["40", "41", "42", "43", "44"],
+        svgKind: "sneaker",
+        c1: "#1f2937",
+        c2: "#f68b1e",
+        description: "Baskets authentiques avec semelle amortissante haute performance et design sportif moderne."
+      },
+      {
+        id: 103,
+        name: "Ensemble Survêtement Sport & Ville Originals",
+        brand: "Adidas",
+        category: "Habits & Mode",
+        price: 29000,
+        oldPrice: 38000,
+        stock: 30,
+        badge: "-24%",
+        variants: ["S", "M", "L", "XL"],
+        svgKind: "jacket",
+        c1: "#0f172a",
+        c2: "#10b981",
+        description: "Survêtement complet veste zippée et pantalon fuselé, coton doux haute résistance."
+      },
+      {
+        id: 104,
+        name: "Grand Boubou Royal Bazin Riche Brodé Or",
+        brand: "Sahel Couture",
+        category: "Habits & Mode",
+        price: 45000,
+        oldPrice: 60000,
+        stock: 20,
+        badge: "-25%",
+        variants: ["Blanc Or", "Bleu Nuit", "Vert Émeraude"],
+        svgKind: "boubou",
+        c1: "#065f46",
+        c2: "#f59e0b",
+        description: "Boubou 3 pièces en Bazin riche 100% coton avec broderies dorées traditionnelles d'exception."
+      },
+      {
+        id: 105,
+        name: "Montre Datejust Acier & Or 18K Étanche",
+        brand: "Rolex",
+        category: "Montres & Bijoux",
+        price: 95000,
+        oldPrice: 125000,
+        stock: 10,
+        badge: "LUXE",
+        variants: ["Cadran Or", "Cadran Noir"],
+        svgKind: "watch",
+        c1: "#111827",
+        c2: "#f59e0b",
+        description: "Montre automatique de prestige avec verre saphir anti-rayures, bracelet acier inoxydable et coffret complet."
+      },
+      {
+        id: 106,
+        name: "Montre Chronographe G-Shock Résistante",
+        brand: "Casio",
+        category: "Montres & Bijoux",
+        price: 32000,
+        oldPrice: 42000,
+        stock: 24,
+        badge: "-24%",
+        variants: ["Noir & Or", "Noir Mat"],
+        svgKind: "watch",
+        c1: "#1e293b",
+        c2: "#f68b1e",
+        description: "Montre antichoc étanche 200m avec chronomètre, alarme et éclairage LED haute visibilité."
+      },
+      {
+        id: 107,
+        name: "Montre Connectée Galaxy Watch Ultra AMOLED",
+        brand: "Samsung",
+        category: "Montres & Bijoux",
+        price: 48000,
+        oldPrice: 62000,
+        stock: 16,
+        badge: "-23%",
+        variants: ["Titane Noir", "Orange Sahel"],
+        svgKind: "smartwatch",
+        c1: "#f68b1e",
+        c2: "#334155",
+        description: "Appels Bluetooth, suivi cardio/sommeil, GPS intégré et autonomie longue durée de 10 jours."
+      },
+      {
+        id: 108,
+        name: "Sac à Main Femme Monogramme + Pochette",
+        brand: "Louis Vuitton",
+        category: "Sacs & Maroquinerie",
+        price: 55000,
+        oldPrice: 75000,
+        stock: 14,
+        badge: "-27%",
+        variants: ["Marron Classique", "Noir Élégant"],
+        svgKind: "bag",
+        c1: "#78350f",
+        c2: "#f59e0b",
+        description: "Sac cabas de luxe avec finitions dorées, doublure intérieure soignée et pochette assortie."
+      },
+      {
+        id: 109,
+        name: "Valise Rigide de Voyage 360° Anti-Choc",
+        brand: "Delsey Paris",
+        category: "Sacs & Maroquinerie",
+        price: 44000,
+        oldPrice: 58000,
+        stock: 15,
+        badge: "-24%",
+        variants: ["Cabine 55cm", "Soute 75cm"],
+        svgKind: "luggage",
+        c1: "#1e3a8a",
+        c2: "#f68b1e",
+        description: "Valise ultra-légère en polycarbonate résistant avec serrure TSA à code et 4 roues doubles silencieuses."
+      },
+      {
+        id: 110,
+        name: "Canapé Salon Familial 5 Places Velours",
+        brand: "Ikea Home",
+        category: "Maison & Électroménager",
+        price: 275000,
+        oldPrice: 330000,
+        stock: 7,
+        badge: "-17%",
+        variants: ["Gris Perle", "Beige Sable"],
+        svgKind: "sofa",
+        c1: "#475569",
+        c2: "#f68b1e",
+        description: "Salon moderne grand confort avec structure en bois massif renforcé et coussins haute densité."
+      },
+      {
+        id: 111,
+        name: "Réfrigérateur Combiné No-Frost 340L Inverter",
+        brand: "LG",
+        category: "Maison & Électroménager",
+        price: 245000,
+        oldPrice: 290000,
+        stock: 9,
+        badge: "-16%",
+        variants: ["Inox Brossé"],
+        svgKind: "fridge",
+        c1: "#e2e8f0",
+        c2: "#111827",
+        description: "Froid ventilé sans givre, protection anti-surtension et faible consommation électrique."
+      },
+      {
+        id: 112,
+        name: "Ciment Haute Résistance CPJ 42.5R (Sac 50 kg)",
+        brand: "Dangote Ciment",
+        category: "Matériaux de Construction",
+        price: 6800,
+        oldPrice: 7500,
+        stock: 500,
+        badge: "BTP PRO",
+        variants: ["1 Sac (50kg)", "Lot 10 Sacs", "Lot 50 Sacs"],
+        svgKind: "cement",
+        c1: "#cbd5e1",
+        c2: "#f68b1e",
+        description: "Ciment Portland 42.5R certifié pour fondations, dalles et constructions durables au Tchad. Livraison directe sur chantier."
+      },
+      {
+        id: 113,
+        name: "Perceuse Visseuse à Percussion Sans Fil 18V",
+        brand: "Bosch",
+        category: "Matériaux de Construction",
+        price: 68000,
+        oldPrice: 85000,
+        stock: 19,
+        badge: "-20%",
+        variants: ["Coffret + 2 Batteries"],
+        svgKind: "drill",
+        c1: "#0e7490",
+        c2: "#ef4444",
+        description: "Outillage professionnel haute puissance avec 2 batteries Lithium-Ion, chargeur rapide et mallette d'accessoires."
+      },
+      {
+        id: 114,
+        name: "Fer à Béton Haute Adhérence Ø12mm (Barre 12m)",
+        brand: "Sahel Acier",
+        category: "Matériaux de Construction",
+        price: 5500,
+        oldPrice: 6300,
+        stock: 400,
+        badge: "CHANTIER",
+        variants: ["Ø8 mm", "Ø10 mm", "Ø12 mm", "Ø14 mm"],
+        svgKind: "rebar",
+        c1: "#475569",
+        c2: "#ea580c",
+        description: "Barres d'acier nervuré haute résistance pour armature béton armé et génie civil."
+      },
+      {
+        id: 115,
+        name: "Smartphone Galaxy S24 Ultra 256Go / 12Go RAM",
+        brand: "Samsung",
+        category: "Électronique & Accessoires",
+        price: 495000,
+        oldPrice: 560000,
+        stock: 11,
+        badge: "-12%",
+        variants: ["Noir Titane", "Gris Titane"],
+        svgKind: "phone",
+        c1: "#1d4ed8",
+        c2: "#10b981",
+        description: "Appareil photo 200MP, stylet S-Pen intégré, écran Dynamic AMOLED 2X et batterie 5000mAh."
+      },
+      {
+        id: 116,
+        name: "Kit Énergie Solaire 400W + Batterie Lithium",
+        brand: "Sahel Solar",
+        category: "Électronique & Accessoires",
+        price: 175000,
+        oldPrice: 210000,
+        stock: 15,
+        badge: "SOLAIRE",
+        variants: ["Kit Maison 400W", "Kit Pro 800W"],
+        svgKind: "solar",
+        c1: "#1e3a8a",
+        c2: "#f59e0b",
+        description: "Alimentez votre maison ou boutique 24h/24 au Tchad : panneau solaire haute performance, batterie lithium et onduleur."
+      }
+    ];
+
+    // État applicatif global
+    let appState = {
+      products: [],
+      selectedCategory: 'ALL',
+      selectedBrand: 'ALL',
+      searchQuery: '',
+      sortBy: 'featured',
+      quickEditMode: false,
+      cart: [],
+      wishlist: [],
+      orders: [],
+      heroSlideIndex: 0
+    };
+
+    const HERO_SLIDES = [
+      {
+        tag: "MARKETPLACE N°1 AU TCHAD 🇹🇩",
+        phrases: [
+          "Toutes vos marques au Tchad",
+          "Habits, Montres & Sacs",
+          "Maison & Matériaux de Construction",
+          "Paiement Mobile & Livraison Rapide"
+        ],
+        desc: "Habits tendance, montres de luxe, sacs élégants, équipements de maison, matériaux de construction et électronique livrés rapidement chez vous."
+      },
+      {
+        tag: "BTP & CONSTRUCTION AU TCHAD 🏗️",
+        phrases: [
+          "Ciment Dangote, Fer & Outillage Bosch",
+          "Livraison Directe sur vos Chantiers",
+          "Reçu Officiel & Facture Immédiate"
+        ],
+        desc: "Commandez vos matériaux de construction au meilleur prix en FCFA à N'Djamena et partout au Tchad."
+      },
+      {
+        tag: "PAIEMENT ÉLECTRONIQUE SÉCURISÉ 💳",
+        phrases: [
+          "Airtel Money & Moov Money Tchad",
+          "Carte Bancaire ou Cash à la Livraison",
+          "WhatsApp +23590347647 / +23562508787"
+        ],
+        desc: "Payez facilement en ligne ou à la réception de votre colis et téléchargez votre reçu officiel instantanément."
+      }
+    ];
+
+    // Initialisation sécurisée depuis localStorage avec garantie d'affichage des 16 produits
+    function loadAllDataSafely() {
+      try {
+        const rawProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+        if (rawProducts) {
+          const parsed = JSON.parse(rawProducts);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            appState.products = parsed;
+          } else {
+            appState.products = JSON.parse(JSON.stringify(INITIAL_PRODUCTS));
+            saveProductsToStorage();
+          }
+        } else {
+          appState.products = JSON.parse(JSON.stringify(INITIAL_PRODUCTS));
+          saveProductsToStorage();
+        }
+      } catch (err) {
+        console.warn("Restauration automatique du catalogue :", err);
+        appState.products = JSON.parse(JSON.stringify(INITIAL_PRODUCTS));
+        saveProductsToStorage();
+      }
+
+      try {
+        appState.cart = JSON.parse(localStorage.getItem(STORAGE_KEYS.CART) || '[]');
+        appState.wishlist = JSON.parse(localStorage.getItem(STORAGE_KEYS.WISHLIST) || '[]');
+        appState.orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
+      } catch (e) {
+        appState.cart = [];
+        appState.wishlist = [];
+        appState.orders = [];
+      }
+    }
+
+    function saveProductsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(appState.products));
+      } catch (e) {
+        showToast("Attention : espace de stockage navigateur limité.");
+      }
+    }
+
+    function saveUserListsToStorage() {
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(appState.cart));
+      localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify(appState.wishlist));
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(appState.orders));
+      updateTopBadges();
+    }
+
+    function formatFCFA(num) {
+      return new Intl.NumberFormat('fr-FR').format(Number(num) || 0) + ' FCFA';
+    }
+
+    function getProductVisualHtml(product, imgClass = "w-full h-full object-cover") {
+      if (product.imageUrl && product.imageUrl.trim() !== '') {
+        return `<img src="${product.imageUrl}" alt="${product.name}" onerror="this.onerror=null;this.src='https://placehold.co/400x300/111827/f68b1e?text=Sahel+Market';" class="${imgClass}" />`;
+      }
+      return buildProductSvg(product.svgKind || 'jacket', product.c1 || '#111827', product.c2 || '#f68b1e');
+    }
+
+    function updateTopBadges() {
+      const cartQty = appState.cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById('cartBadge').textContent = cartQty;
+      document.getElementById('wishlistBadge').textContent = appState.wishlist.length;
+
+      const ordBadge = document.getElementById('ordersBadge');
+      if (appState.orders.length > 0) {
+        ordBadge.textContent = appState.orders.length;
+        ordBadge.classList.remove('hidden');
+      } else {
+        ordBadge.classList.add('hidden');
+      }
+    }
+
+    // ==================== ANIMATION TYPEWRITER & CARROUSEL HERO ====================
+    let twPhraseIdx = 0;
+    let twCharIdx = 0;
+    let twDeleting = false;
+    let twTimeout = null;
+
+    function runHeroTypewriter() {
+      const el = document.getElementById('heroTypewriterText');
+      if (!el) return;
+      const phrases = HERO_SLIDES[appState.heroSlideIndex].phrases;
+      const currentPhrase = phrases[twPhraseIdx % phrases.length];
+
+      if (!twDeleting) {
+        twCharIdx++;
+        el.textContent = currentPhrase.slice(0, twCharIdx);
+        if (twCharIdx === currentPhrase.length) {
+          twDeleting = true;
+          twTimeout = setTimeout(runHeroTypewriter, 1900);
+          return;
+        }
+      } else {
+        twCharIdx--;
+        el.textContent = currentPhrase.slice(0, twCharIdx);
+        if (twCharIdx === 0) {
+          twDeleting = false;
+          twPhraseIdx++;
+        }
+      }
+      twTimeout = setTimeout(runHeroTypewriter, twDeleting ? 35 : 65);
+    }
+
+    function renderHeroDots() {
+      const dotsEl = document.getElementById('heroDotsContainer');
+      dotsEl.innerHTML = HERO_SLIDES.map((_, i) => `
+        <button
+          type="button"
+          onclick="setHeroSlide(${i})"
+          class="h-2 rounded-full transition-all ${i === appState.heroSlideIndex ? 'w-6 bg-jumia-orange' : 'w-2 bg-white/40 hover:bg-white/75'}"
+          aria-label="Slide ${i + 1}"
+        ></button>
+      `).join('');
+    }
+
+    function setHeroSlide(idx) {
+      appState.heroSlideIndex = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
+      const slide = HERO_SLIDES[appState.heroSlideIndex];
+      document.getElementById('heroSlideTag').textContent = slide.tag;
+      document.getElementById('heroSlideDesc').textContent = slide.desc;
+      twPhraseIdx = 0;
+      twCharIdx = 0;
+      twDeleting = false;
+      clearTimeout(twTimeout);
+      runHeroTypewriter();
+      renderHeroDots();
+    }
+
+    function nextHeroSlide() { setHeroSlide(appState.heroSlideIndex + 1); }
+    function prevHeroSlide() { setHeroSlide(appState.heroSlideIndex - 1); }
+
+    function startFlashTimer() {
+      let sec = 6 * 3600 + 45 * 60 + 30;
+      setInterval(() => {
+        if (sec <= 0) sec = 6 * 3600;
+        sec--;
+        document.getElementById('flashHours').textContent = String(Math.floor(sec / 3600)).padStart(2, '0');
+        document.getElementById('flashMinutes').textContent = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+        document.getElementById('flashSeconds').textContent = String(sec % 60).padStart(2, '0');
+      }, 1000);
+    }
+
+    // ==================== RENDU DES CATÉGORIES, MARQUES & GRILLE PRODUITS ====================
+    function renderCategoryControls() {
+      const sideNav = document.getElementById('desktopCategoriesList');
+      sideNav.innerHTML = CATEGORIES.map(cat => `
+        <button
+          type="button"
+          onclick="selectCategory('${cat.id}')"
+          class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-bold transition ${
+            appState.selectedCategory === cat.id
+              ? 'bg-orange-50 text-jumia-orange font-black'
+              : 'text-gray-700 hover:bg-gray-50 hover:text-jumia-orange'
+          }"
+        >
+          <span class="flex items-center gap-2.5">
+            <i class="fas ${cat.icon} w-4 text-center ${appState.selectedCategory === cat.id ? 'text-jumia-orange' : 'text-gray-400'}"></i>
+            <span>${cat.label}</span>
+          </span>
+          <i class="fas fa-chevron-right text-[10px] opacity-50"></i>
+        </button>
+      `).join('');
+
+      const pillsBar = document.getElementById('categoryPillsBar');
+      pillsBar.innerHTML = CATEGORIES.map(cat => `
+        <button
+          type="button"
+          onclick="selectCategory('${cat.id}')"
+          class="shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-extrabold border transition ${
+            appState.selectedCategory === cat.id
+              ? 'bg-jumia-orange text-white border-jumia-orange shadow-xs'
+              : 'bg-gray-50 text-gray-700 border-gray-200 hover:border-jumia-orange hover:text-jumia-orange'
+          }"
+        >
+          <i class="fas ${cat.icon}"></i>
+          <span>${cat.label}</span>
+        </button>
+      `).join('');
+
+      const brands = [...new Set(appState.products.map(p => p.brand))].sort();
+      const brandSelect = document.getElementById('brandFilterSelect');
+      const prevVal = appState.selectedBrand;
+      brandSelect.innerHTML = `<option value="ALL">Toutes les marques (${brands.length})</option>` +
+        brands.map(b => `<option value="${b}">${b}</option>`).join('');
+      brandSelect.value = brands.includes(prevVal) ? prevVal : 'ALL';
+    }
+
+    function selectCategory(catId) {
+      appState.selectedCategory = catId;
+      renderCategoryControls();
+      applyFilters();
+    }
+
+    function handleSearchForm(e) {
+      e.preventDefault();
+      applyFilters();
+      document.getElementById('catalogueSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function clearSearchInput() {
+      document.getElementById('searchInput').value = '';
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      appState.selectedCategory = 'ALL';
+      appState.selectedBrand = 'ALL';
+      appState.searchQuery = '';
+      appState.sortBy = 'featured';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('brandFilterSelect').value = 'ALL';
+      document.getElementById('sortFilterSelect').value = 'featured';
+      renderCategoryControls();
+      applyFilters();
+    }
+
+    function toggleQuickEditMode(enabled) {
+      appState.quickEditMode = enabled;
+      applyFilters();
+      showToast(enabled ? "Mode Édition Rapide activé sur les produits !" : "Mode Édition Rapide désactivé.");
+    }
+
+    function applyFilters() {
+      const rawSearch = document.getElementById('searchInput').value.trim();
+      appState.searchQuery = rawSearch.toLowerCase();
+      appState.selectedBrand = document.getElementById('brandFilterSelect').value;
+      appState.sortBy = document.getElementById('sortFilterSelect').value;
+
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (rawSearch.length > 0) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+
+      let list = appState.products.filter(p => {
+        const okCat = appState.selectedCategory === 'ALL' || p.category === appState.selectedCategory;
+        const okBrand = appState.selectedBrand === 'ALL' || p.brand === appState.selectedBrand;
+        const okSearch =
+          !appState.searchQuery ||
+          p.name.toLowerCase().includes(appState.searchQuery) ||
+          p.brand.toLowerCase().includes(appState.searchQuery) ||
+          p.category.toLowerCase().includes(appState.searchQuery);
+        return okCat && okBrand && okSearch;
+      });
+
+      if (appState.sortBy === 'price-asc') {
+        list.sort((a, b) => a.price - b.price);
+      } else if (appState.sortBy === 'price-desc') {
+        list.sort((a, b) => b.price - a.price);
+      } else if (appState.sortBy === 'discount') {
+        list.sort((a, b) => {
+          const dA = a.oldPrice > a.price ? (a.oldPrice - a.price) / a.oldPrice : 0;
+          const dB = b.oldPrice > b.price ? (b.oldPrice - b.price) / b.oldPrice : 0;
+          return dB - dA;
+        });
+      }
+
+      const activeCat = CATEGORIES.find(c => c.id === appState.selectedCategory);
+      document.getElementById('catalogueHeading').textContent =
+        appState.selectedCategory === 'ALL' ? 'Tous nos Produits Multi-Marques' : activeCat.label;
+      document.getElementById('catalogueCountBadge').textContent =
+        `${list.length} article${list.length > 1 ? 's' : ''}`;
+
+      renderProductsCards(list);
+    }
+
+    function renderProductsCards(products) {
+      const grid = document.getElementById('productsGrid');
+      const emptyBox = document.getElementById('emptyFilterState');
+
+      if (!products || products.length === 0) {
+        grid.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      grid.innerHTML = products.map((prod, idx) => {
+        const hasDiscount = prod.oldPrice && prod.oldPrice > prod.price;
+        const discountPct = hasDiscount ? Math.round(((prod.oldPrice - prod.price) / prod.oldPrice) * 100) : 0;
+        const badgeText = prod.badge || (hasDiscount ? `-${discountPct}%` : 'NOUVEAU');
+        const isFav = appState.wishlist.includes(prod.id);
+        const defaultVariant = (prod.variants && prod.variants[0]) ? prod.variants[0] : 'Standard';
+
+        return `
+          <article
+            style="animation-delay: ${Math.min(idx * 25, 250)}ms"
+            class="product-card-anim bg-white rounded-xl shadow-xs hover:shadow-xl border border-gray-200/80 overflow-hidden flex flex-col justify-between group transition-all duration-200 hover:-translate-y-1"
+          >
+            <div>
+              <!-- Image / Visuel Produit -->
+              <div onclick="openQuickView(${prod.id})" class="relative h-40 sm:h-44 bg-gray-50 overflow-hidden cursor-pointer">
+                <div class="w-full h-full group-hover:scale-105 transition-transform duration-300">
+                  ${getProductVisualHtml(prod)}
+                </div>
+
+                <!-- Badge Marque -->
+                <span class="absolute top-2.5 left-2.5 bg-jumia-dark/90 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">
+                  ${prod.brand}
+                </span>
+
+                <!-- Badge Promo -->
+                <span class="absolute top-2.5 right-2.5 bg-orange-100 text-jumia-orange text-[11px] font-black px-2 py-0.5 rounded shadow-2xs">
+                  ${badgeText}
+                </span>
+
+                <!-- Bouton Favori -->
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); toggleWishlistItem(${prod.id})"
+                  class="absolute bottom-2 left-2 w-8 h-8 rounded-full bg-white/95 hover:bg-red-50 shadow flex items-center justify-center transition"
+                  title="Ajouter aux favoris"
+                >
+                  <i class="${isFav ? 'fas text-red-500' : 'far text-gray-500'} fa-heart text-xs"></i>
+                </button>
+
+                <!-- Bouton Aperçu Rapide -->
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); openQuickView(${prod.id})"
+                  class="absolute bottom-2 right-2 bg-white/95 hover:bg-jumia-orange text-gray-800 hover:text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg shadow transition flex items-center gap-1"
+                >
+                  <i class="fas fa-eye"></i> Aperçu
+                </button>
+              </div>
+
+              <!-- Corps de la carte -->
+              <div class="p-3 sm:p-3.5 space-y-1.5">
+                <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-emerald-600">
+                  <span class="truncate">${prod.category}</span>
+                  <span class="text-gray-400 shrink-0">Stock: ${prod.stock || 15}</span>
+                </div>
+
+                <h3
+                  onclick="openQuickView(${prod.id})"
+                  class="font-bold text-xs sm:text-sm text-gray-900 line-clamp-2 cursor-pointer group-hover:text-jumia-orange transition min-h-[2.5rem]"
+                >
+                  ${prod.name}
+                </h3>
+
+                <div class="pt-0.5">
+                  <div class="text-sm sm:text-base font-black text-jumia-dark">
+                    ${formatFCFA(prod.price)}
+                  </div>
+                  ${hasDiscount
+                    ? `<div class="text-[11px] text-gray-400 line-through">${formatFCFA(prod.oldPrice)}</div>`
+                    : `<div class="text-[11px] text-transparent select-none">-</div>`
+                  }
+                </div>
+              </div>
+            </div>
+
+            <!-- Boutons d'Action -->
+            <div class="p-3 pt-0 space-y-1.5">
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="addToCart(${prod.id}, 1, '${defaultVariant.replace(/'/g, "\\'")}')"
+                  class="flex-1 bg-jumia-orange hover:bg-jumia-orangeDark active:scale-95 text-white font-extrabold text-xs py-2.5 px-2 rounded-lg shadow-2xs transition flex items-center justify-center gap-1.5"
+                >
+                  <i class="fas fa-cart-plus"></i>
+                  <span>Ajouter</span>
+                </button>
+                <a
+                  href="https://wa.me/23590347647?text=${encodeURIComponent(`Bonjour Sahel Market Tchad ! Je souhaite commander : ${prod.name} (${prod.brand}) au prix de ${formatFCFA(prod.price)}.`)}"
+                  target="_blank"
+                  class="w-9 h-9 rounded-lg bg-emerald-50 hover:bg-jumia-emerald text-jumia-emerald hover:text-white flex items-center justify-center transition shrink-0"
+                  title="Commander sur WhatsApp"
+                >
+                  <i class="fab fa-whatsapp text-base"></i>
+                </a>
+              </div>
+
+              <!-- Bouton Modifier directement accessible en Mode Édition Rapide -->
+              ${appState.quickEditMode ? `
+                <button
+                  type="button"
+                  onclick="openAdminToEdit(${prod.id})"
+                  class="w-full bg-jumia-dark hover:bg-gray-800 text-jumia-gold font-extrabold text-[11px] py-1.5 px-2 rounded-lg transition flex items-center justify-center gap-1.5"
+                >
+                  <i class="fas fa-pen"></i>
+                  <span>Modifier ce produit</span>
+                </button>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== APERÇU RAPIDE & FAVORIS ====================
+    let qvQty = 1;
+    let qvVariant = 'Standard';
+
+    function openQuickView(prodId) {
+      const prod = appState.products.find(p => p.id === prodId);
+      if (!prod) return;
+
+      qvQty = 1;
+      const variants = (prod.variants && prod.variants.length > 0) ? prod.variants : ['Standard'];
+      qvVariant = variants[0];
+      const hasDiscount = prod.oldPrice && prod.oldPrice > prod.price;
+
+      document.getElementById('quickViewBody').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+          <div class="rounded-xl overflow-hidden border border-gray-200 h-56 sm:h-64 bg-gray-50 relative">
+            ${getProductVisualHtml(prod)}
+            <span class="absolute top-3 left-3 bg-jumia-dark text-white text-xs font-extrabold px-2.5 py-1 rounded">${prod.brand}</span>
+          </div>
+
+          <div class="space-y-3.5">
+            <span class="text-xs font-black uppercase tracking-wider text-emerald-600">${prod.category}</span>
+            <h3 class="text-lg sm:text-xl font-black text-gray-900 leading-snug">${prod.name}</h3>
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">${prod.description}</p>
+
+            <div class="bg-orange-50 p-3 rounded-xl border border-orange-100">
+              <div class="text-xl sm:text-2xl font-black text-jumia-orange">${formatFCFA(prod.price)}</div>
+              ${hasDiscount ? `<div class="text-xs text-gray-400 line-through">${formatFCFA(prod.oldPrice)}</div>` : ''}
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1.5">Taille / Option :</label>
+              <div id="qvVariantsRow" class="flex flex-wrap gap-2">
+                ${variants.map((v, idx) => `
+                  <button
+                    type="button"
+                    onclick="selectQvVariant('${v.replace(/'/g, "\\'")}', this)"
+                    class="px-3 py-1.5 rounded-lg text-xs font-extrabold border transition ${
+                      idx === 0 ? 'bg-jumia-dark text-white border-jumia-dark' : 'bg-white text-gray-700 border-gray-300'
+                    }"
+                  >${v}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold text-gray-700">Quantité :</span>
+              <div class="flex items-center border border-gray-300 rounded-lg overflow-hidden">
+                <button type="button" onclick="changeQvQty(-1)" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 font-black">-</button>
+                <span id="qvQtyText" class="px-4 py-1.5 text-sm font-black">1</span>
+                <button type="button" onclick="changeQvQty(1)" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 font-black">+</button>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row gap-2">
+              <button
+                type="button"
+                onclick="addToCart(${prod.id}, qvQty, qvVariant); closeQuickViewModal(); toggleCartDrawer(true);"
+                class="flex-1 bg-jumia-orange hover:bg-jumia-orangeDark text-white font-black text-xs sm:text-sm py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2"
+              >
+                <i class="fas fa-shopping-cart"></i>
+                <span>Ajouter au Panier</span>
+              </button>
+              <button
+                type="button"
+                onclick="addToCart(${prod.id}, qvQty, qvVariant); closeQuickViewModal(); openCheckoutModal();"
+                class="bg-jumia-dark hover:bg-gray-800 text-white font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl transition flex items-center justify-center gap-2"
+              >
+                <i class="fas fa-bolt text-jumia-orange"></i>
+                <span>Commander maintenant</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('quickViewModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function selectQvVariant(val, btn) {
+      qvVariant = val;
+      document.querySelectorAll('#qvVariantsRow button').forEach(b => {
+        b.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold border transition bg-white text-gray-700 border-gray-300';
+      });
+      btn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold border transition bg-jumia-dark text-white border-jumia-dark';
+    }
+
+    function changeQvQty(delta) {
+      qvQty = Math.max(1, qvQty + delta);
+      document.getElementById('qvQtyText').textContent = qvQty;
+    }
+
+    function closeQuickViewModal() {
+      const modal = document.getElementById('quickViewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleWishlistItem(prodId) {
+      const idx = appState.wishlist.indexOf(prodId);
+      if (idx > -1) {
+        appState.wishlist.splice(idx, 1);
+        showToast("Retiré des favoris.");
+      } else {
+        appState.wishlist.push(prodId);
+        showToast("Ajouté à votre liste d'envies !");
+      }
+      saveUserListsToStorage();
+      applyFilters();
+    }
+
+    function openWishlistModal() {
+      const body = document.getElementById('wishlistBody');
+      const favProducts = appState.products.filter(p => appState.wishlist.includes(p.id));
+      if (favProducts.length === 0) {
+        body.innerHTML = `<p class="text-center text-sm text-gray-500 py-8">Votre liste d'envies est vide. Cliquez sur le cœur d'un produit pour le sauvegarder.</p>`;
+      } else {
+        body.innerHTML = favProducts.map(p => `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-gray-200">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-gray-100">${getProductVisualHtml(p)}</div>
+              <div class="min-w-0">
+                <h5 class="text-xs font-extrabold text-gray-900 truncate">${p.name}</h5>
+                <p class="text-xs font-black text-jumia-orange">${formatFCFA(p.price)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="addToCart(${p.id}, 1); closeWishlistModal(); toggleCartDrawer(true);" class="bg-jumia-orange text-white text-xs font-bold px-3 py-1.5 rounded-lg">Panier</button>
+              <button type="button" onclick="toggleWishlistItem(${p.id}); openWishlistModal();" class="text-red-500 p-1.5"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+        `).join('');
+      }
+      const modal = document.getElementById('wishlistModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeWishlistModal() {
+      const modal = document.getElementById('wishlistModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== PANIER LATÉRAL ====================
+    function addToCart(prodId, qty = 1, variant = 'Standard') {
+      const prod = appState.products.find(p => p.id === prodId);
+      if (!prod) return;
+
+      const idx = appState.cart.findIndex(i => i.productId === prodId && i.variant === variant);
+      if (idx > -1) {
+        appState.cart[idx].qty += qty;
+      } else {
+        appState.cart.push({
+          productId: prod.id,
+          name: prod.name,
+          brand: prod.brand,
+          price: prod.price,
+          variant,
+          qty
+        });
+      }
+      saveUserListsToStorage();
+      renderCart();
+      showToast(`"${prod.name}" ajouté au panier !`);
+    }
+
+    function updateCartQty(idx, delta) {
+      if (!appState.cart[idx]) return;
+      appState.cart[idx].qty += delta;
+      if (appState.cart[idx].qty <= 0) appState.cart.splice(idx, 1);
+      saveUserListsToStorage();
+      renderCart();
+    }
+
+    function removeCartLine(idx) {
+      appState.cart.splice(idx, 1);
+      saveUserListsToStorage();
+      renderCart();
+    }
+
+    function getCartShippingCost() {
+      if (appState.cart.length === 0) return 0;
+      const zone = document.getElementById('cartShippingZone').value;
+      if (zone === 'ndjamena') return 2000;
+      if (zone === 'provinces') return 5000;
+      return 0;
+    }
+
+    function getCartTotals() {
+      const subtotal = appState.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const shipping = getCartShippingCost();
+      return { subtotal, shipping, total: subtotal + shipping };
+    }
+
+    function renderCart() {
+      const listEl = document.getElementById('cartItemsList');
+      const count = appState.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartDrawerCountText').textContent = `${count} article${count > 1 ? 's' : ''}`;
+      const btn = document.getElementById('checkoutTriggerBtn');
+
+      if (appState.cart.length === 0) {
+        btn.disabled = true;
+        listEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+            <div class="w-16 h-16 rounded-full bg-orange-50 text-jumia-orange flex items-center justify-center text-2xl">
+              <i class="fas fa-shopping-cart"></i>
+            </div>
+            <h4 class="font-black text-gray-900">Votre panier est vide</h4>
+            <p class="text-xs text-gray-500 max-w-xs">Parcourez nos rayons multi-marques pour ajouter vos articles.</p>
+          </div>
+        `;
+      } else {
+        btn.disabled = false;
+        listEl.innerHTML = appState.cart.map((item, idx) => {
+          const prod = appState.products.find(p => p.id === item.productId);
+          return `
+            <div class="flex gap-3 p-3 rounded-xl border border-gray-200 bg-white">
+              <div class="w-16 h-16 rounded-lg overflow-hidden shrink-0 border border-gray-100 bg-gray-50">
+                ${prod ? getProductVisualHtml(prod) : ''}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex justify-between items-start gap-2">
+                  <h5 class="text-xs font-extrabold text-gray-900 line-clamp-2">${item.name}</h5>
+                  <button type="button" onclick="removeCartLine(${idx})" class="text-gray-400 hover:text-red-500 text-xs"><i class="fas fa-trash"></i></button>
+                </div>
+                <p class="text-[11px] text-gray-500">${item.brand} • ${item.variant}</p>
+                <div class="flex items-center justify-between mt-2">
+                  <span class="text-xs font-black text-jumia-orange">${formatFCFA(item.price * item.qty)}</span>
+                  <div class="flex items-center border border-gray-200 rounded-lg overflow-hidden">
+                    <button type="button" onclick="updateCartQty(${idx}, -1)" class="px-2 py-0.5 bg-gray-100 font-bold text-xs">-</button>
+                    <span class="px-2.5 py-0.5 text-xs font-black">${item.qty}</span>
+                    <button type="button" onclick="updateCartQty(${idx}, 1)" class="px-2 py-0.5 bg-gray-100 font-bold text-xs">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const totals = getCartTotals();
+      document.getElementById('cartSubtotalDisplay').textContent = formatFCFA(totals.subtotal);
+      document.getElementById('cartShippingDisplay').textContent = totals.shipping === 0 ? 'Gratuit' : formatFCFA(totals.shipping);
+      document.getElementById('cartTotalDisplay').textContent = formatFCFA(totals.total);
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cartDrawer');
+      const overlay = document.getElementById('cartOverlay');
+      if (open) {
+        renderCart();
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    // ==================== ESPACE ADMINISTRATIF (AJOUTER, MODIFIER, SUPPRIMER) ====================
+    let adminUploadedImageData = '';
+
+    function openAdminModal(tab = 'add') {
+      const modal = document.getElementById('adminModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (tab === 'add') {
+        prepareNewProductForm();
+      }
+      switchAdminTab(tab);
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('adminModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAdminTab(tab) {
+      const formEl = document.getElementById('adminProductForm');
+      const listEl = document.getElementById('adminManageListPanel');
+      const formBtn = document.getElementById('adminTabFormBtn');
+      const listBtn = document.getElementById('adminTabListBtn');
+
+      document.getElementById('adminTotalProductsBadge').textContent = appState.products.length;
+
+      if (tab === 'add') {
+        formEl.classList.remove('hidden');
+        listEl.classList.add('hidden');
+        formBtn.className = 'px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-black bg-white text-jumia-orange border-t border-x border-gray-200 -mb-px transition flex items-center gap-2';
+        listBtn.className = 'px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-gray-600 hover:text-gray-900 transition flex items-center gap-2';
+      } else {
+        formEl.classList.add('hidden');
+        listEl.classList.remove('hidden');
+        listBtn.className = 'px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-black bg-white text-jumia-orange border-t border-x border-gray-200 -mb-px transition flex items-center gap-2';
+        formBtn.className = 'px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-gray-600 hover:text-gray-900 transition flex items-center gap-2';
+        renderAdminProductsTable();
+      }
+    }
+
+    function prepareNewProductForm() {
+      document.getElementById('adminProductForm').reset();
+      document.getElementById('editProductId').value = '';
+      document.getElementById('editingModeBanner').classList.add('hidden');
+      document.getElementById('adminTabFormIcon').className = 'fas fa-plus-circle';
+      document.getElementById('adminTabFormLabel').textContent = 'Ajouter un Produit';
+      document.getElementById('adminSubmitBtnText').textContent = 'Enregistrer le produit';
+      resetAdminImagePreview();
+    }
+
+    function openAdminToEdit(productId) {
+      const prod = appState.products.find(p => p.id === productId);
+      if (!prod) return;
+
+      const modal = document.getElementById('adminModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      switchAdminTab('add');
+
+      // Pré-remplissage complet du formulaire avec les données du produit
+      document.getElementById('editProductId').value = prod.id;
+      document.getElementById('editingModeBanner').classList.remove('hidden');
+      document.getElementById('editingProductNameLabel').textContent = prod.name;
+      document.getElementById('adminTabFormIcon').className = 'fas fa-pen';
+      document.getElementById('adminTabFormLabel').textContent = 'Modifier le Produit';
+      document.getElementById('adminSubmitBtnText').textContent = 'Mettre à jour le produit';
+
+      document.getElementById('adminProdName').value = prod.name;
+      document.getElementById('adminProdBrand').value = prod.brand;
+      document.getElementById('adminProdCategory').value = prod.category;
+      document.getElementById('adminProdPrice').value = prod.price;
+      document.getElementById('adminProdOldPrice').value = prod.oldPrice || '';
+      document.getElementById('adminProdStock').value = prod.stock || 20;
+      document.getElementById('adminProdBadge').value = prod.badge || '';
+      document.getElementById('adminProdVariants').value = (prod.variants || ['Standard']).join(', ');
+      document.getElementById('adminProdDescription').value = prod.description || '';
+
+      adminUploadedImageData = '';
+      document.getElementById('adminProdFileInput').value = '';
+      if (prod.imageUrl) {
+        document.getElementById('adminProdUrlInput').value = prod.imageUrl.startsWith('data:') ? '' : prod.imageUrl;
+        adminUploadedImageData = prod.imageUrl.startsWith('data:') ? prod.imageUrl : '';
+        document.getElementById('adminImagePreviewBox').innerHTML =
+          `<img src="${prod.imageUrl}" alt="Aperçu" class="w-full h-full object-cover" />`;
+      } else {
+        document.getElementById('adminProdUrlInput').value = '';
+        document.getElementById('adminImagePreviewBox').innerHTML = getProductVisualHtml(prod);
+      }
+    }
+
+    function handleAdminFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const maxSide = 600;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w > h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+            else { w = Math.round((w * maxSide) / h); h = maxSide; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          adminUploadedImageData = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById('adminProdUrlInput').value = '';
+          document.getElementById('adminImagePreviewBox').innerHTML =
+            `<img src="${adminUploadedImageData}" alt="Aperçu" class="w-full h-full object-cover" />`;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleAdminUrlInput(url) {
+      adminUploadedImageData = '';
+      document.getElementById('adminProdFileInput').value = '';
+      if (url && url.trim().length > 5) {
+        document.getElementById('adminImagePreviewBox').innerHTML =
+          `<img src="${url.trim()}" alt="Aperçu" onerror="this.onerror=null;this.src='https://placehold.co/200x160/111827/f68b1e?text=Apercu';" class="w-full h-full object-cover" />`;
+      } else {
+        resetAdminImagePreview();
+      }
+    }
+
+    function resetAdminImagePreview() {
+      adminUploadedImageData = '';
+      document.getElementById('adminProdFileInput').value = '';
+      document.getElementById('adminProdUrlInput').value = '';
+      document.getElementById('adminImagePreviewBox').innerHTML =
+        `<i class="fas fa-image text-gray-300 text-2xl"></i><span class="text-[10px] text-gray-400">Aperçu</span>`;
+    }
+
+    function getDefaultSvgKindForCategory(cat) {
+      const map = {
+        'Habits & Mode': { svgKind: 'jacket', c1: '#111827', c2: '#f68b1e' },
+        'Montres & Bijoux': { svgKind: 'watch', c1: '#111827', c2: '#f59e0b' },
+        'Sacs & Maroquinerie': { svgKind: 'bag', c1: '#78350f', c2: '#f59e0b' },
+        'Maison & Électroménager': { svgKind: 'sofa', c1: '#475569', c2: '#10b981' },
+        'Matériaux de Construction': { svgKind: 'cement', c1: '#cbd5e1', c2: '#f68b1e' },
+        'Électronique & Accessoires': { svgKind: 'phone', c1: '#1d4ed8', c2: '#10b981' }
+      };
+      return map[cat] || map['Habits & Mode'];
+    }
+
+    function saveAdminProduct(e) {
+      e.preventDefault();
+
+      const editIdRaw = document.getElementById('editProductId').value;
+      const name = document.getElementById('adminProdName').value.trim();
+      const brand = document.getElementById('adminProdBrand').value.trim();
+      const category = document.getElementById('adminProdCategory').value;
+      const price = parseInt(document.getElementById('adminProdPrice').value, 10);
+      const oldPriceVal = parseInt(document.getElementById('adminProdOldPrice').value, 10);
+      const oldPrice = !isNaN(oldPriceVal) && oldPriceVal > price ? oldPriceVal : 0;
+      const stock = parseInt(document.getElementById('adminProdStock').value, 10) || 20;
+      const badge = document.getElementById('adminProdBadge').value.trim().toUpperCase();
+      const variantsRaw = document.getElementById('adminProdVariants').value.trim();
+      const variants = variantsRaw ? variantsRaw.split(',').map(s => s.trim()).filter(Boolean) : ['Standard'];
+      const description = document.getElementById('adminProdDescription').value.trim();
+      const urlVal = document.getElementById('adminProdUrlInput').value.trim();
+
+      if (editIdRaw) {
+        // MODE MODIFICATION D'UN PRODUIT EXISTANT
+        const prodId = Number(editIdRaw);
+        const index = appState.products.findIndex(p => p.id === prodId);
+        if (index > -1) {
+          const existing = appState.products[index];
+          const updatedImageUrl = adminUploadedImageData || urlVal || existing.imageUrl || '';
+          appState.products[index] = {
+            ...existing,
+            name,
+            brand,
+            category,
+            price,
+            oldPrice,
+            stock,
+            badge,
+            variants,
+            description,
+            imageUrl: updatedImageUrl
+          };
+          saveProductsToStorage();
+          renderCategoryControls();
+          applyFilters();
+          showToast(`Produit "${name}" modifié avec succès !`);
+          switchAdminTab('manage');
+        }
+      } else {
+        // MODE AJOUT D'UN NOUVEAU PRODUIT
+        const visuals = getDefaultSvgKindForCategory(category);
+        const newProd = {
+          id: Date.now(),
+          name,
+          brand,
+          category,
+          price,
+          oldPrice,
+          stock,
+          badge,
+          variants,
+          imageUrl: adminUploadedImageData || urlVal || '',
+          svgKind: visuals.svgKind,
+          c1: visuals.c1,
+          c2: visuals.c2,
+          description
+        };
+        appState.products.unshift(newProd);
+        saveProductsToStorage();
+        renderCategoryControls();
+        applyFilters();
+        prepareNewProductForm();
+        closeAdminModal();
+        showToast(`Nouveau produit "${name}" ajouté au catalogue !`);
+        document.getElementById('catalogueSection').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function renderAdminProductsTable() {
+      const tbody = document.getElementById('adminProductsTableBody');
+      const query = (document.getElementById('adminTableSearch').value || '').toLowerCase().trim();
+      document.getElementById('adminTotalProductsBadge').textContent = appState.products.length;
+
+      const filtered = appState.products.filter(p =>
+        !query || p.name.toLowerCase().includes(query) || p.brand.toLowerCase().includes(query) || p.category.toLowerCase().includes(query)
+      );
+
+      tbody.innerHTML = filtered.map(p => `
+        <tr class="hover:bg-orange-50/40 transition">
+          <td class="py-2.5 px-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-lg overflow-hidden shrink-0 border border-gray-200 bg-gray-50">
+                ${getProductVisualHtml(p)}
+              </div>
+              <span class="font-extrabold text-gray-900 line-clamp-2 max-w-[200px]">${p.name}</span>
+            </div>
+          </td>
+          <td class="py-2.5 px-3">
+            <div class="font-bold text-gray-800">${p.brand}</div>
+            <div class="text-[11px] text-emerald-600">${p.category}</div>
+          </td>
+          <td class="py-2.5 px-3 font-black text-jumia-orange whitespace-nowrap">${formatFCFA(p.price)}</td>
+          <td class="py-2.5 px-3 text-center font-bold">${p.stock || 20}</td>
+          <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1">
+            <button
+              type="button"
+              onclick="openAdminToEdit(${p.id})"
+              class="bg-jumia-dark hover:bg-jumia-orange text-white text-xs font-extrabold px-3 py-1.5 rounded-lg transition inline-flex items-center gap-1"
+            >
+              <i class="fas fa-pen"></i> Modifier
+            </button>
+            <button
+              type="button"
+              onclick="deleteProductAdmin(${p.id})"
+              class="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs font-bold px-2.5 py-1.5 rounded-lg transition"
+              title="Supprimer"
+            >
+              <i class="fas fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function deleteProductAdmin(prodId) {
+      appState.products = appState.products.filter(p => p.id !== prodId);
+      saveProductsToStorage();
+      renderCategoryControls();
+      applyFilters();
+      renderAdminProductsTable();
+      showToast("Produit supprimé.");
+    }
+
+    function restoreDefaultCatalog() {
+      appState.products = JSON.parse(JSON.stringify(INITIAL_PRODUCTS));
+      saveProductsToStorage();
+      renderCategoryControls();
+      applyFilters();
+      renderAdminProductsTable();
+      showToast("Catalogue de 16 produits restauré !");
+    }
+
+    // ==================== FORMULAIRE DE COMMANDE & REÇU OFFICIEL ====================
+    function openCheckoutModal() {
+      if (appState.cart.length === 0) return;
+      toggleCartDrawer(false);
+      const totals = getCartTotals();
+      document.getElementById('checkoutTotalAmount').textContent = formatFCFA(totals.total);
+      renderPaymentGatewayFields();
+
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function syncOrderCityShipping() {
+      const city = document.getElementById('orderCustCity').value;
+      document.getElementById('cartShippingZone').value = city === "N'Djamena" ? 'ndjamena' : 'provinces';
+      const totals = getCartTotals();
+      document.getElementById('checkoutTotalAmount').textContent = formatFCFA(totals.total);
+    }
+
+    function renderPaymentGatewayFields() {
+      const selected = document.querySelector('input[name="orderPaymentMethod"]:checked');
+      if (!selected) return;
+      const val = selected.value;
+
+      document.querySelectorAll('.payment-method-card').forEach(card => {
+        const inp = card.querySelector('input');
+        if (inp.checked) {
+          card.classList.add('border-jumia-orange', 'bg-orange-50/40');
+          card.classList.remove('border-gray-200');
+        } else {
+          card.classList.remove('border-jumia-orange', 'bg-orange-50/40');
+          card.classList.add('border-gray-200');
+        }
+      });
+
+      const box = document.getElementById('dynamicPaymentGatewayBox');
+      if (val.includes('Airtel')) {
+        box.innerHTML = `
+          <div class="font-extrabold"><i class="fas fa-mobile-alt mr-1"></i> Airtel Money Tchad — Compte Marchand : +235 62 50 87 87</div>
+          <p>Effectuez votre transfert Airtel Money ou validez d'abord la commande pour obtenir votre reçu.</p>
+          <input type="text" id="orderPayRefInput" placeholder="ID / Référence transaction Airtel Money (Optionnel)" class="w-full px-3 py-1.5 bg-white border border-emerald-300 rounded-lg text-xs text-gray-800" />
+        `;
+      } else if (val.includes('Moov')) {
+        box.innerHTML = `
+          <div class="font-extrabold"><i class="fas fa-mobile-alt mr-1"></i> Moov Money Tchad — Compte Marchand : +235 90 34 76 47</div>
+          <p>Effectuez votre dépôt Moov Money ou validez votre commande pour recevoir le reçu officiel.</p>
+          <input type="text" id="orderPayRefInput" placeholder="ID / Référence transaction Moov Money (Optionnel)" class="w-full px-3 py-1.5 bg-white border border-emerald-300 rounded-lg text-xs text-gray-800" />
+        `;
+      } else if (val.includes('Carte')) {
+        box.innerHTML = `
+          <div class="font-extrabold"><i class="fas fa-shield-alt mr-1"></i> Paiement Sécurisé Visa / Mastercard / GIMAC</div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <input type="text" placeholder="Numéro de carte (4 derniers chiffres)" maxlength="19" class="px-3 py-1.5 bg-white border border-emerald-300 rounded-lg text-xs text-gray-800" />
+            <input type="text" placeholder="Titulaire de la carte" class="px-3 py-1.5 bg-white border border-emerald-300 rounded-lg text-xs text-gray-800" />
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="font-extrabold"><i class="fas fa-hand-holding-usd mr-1"></i> Paiement Cash à la Livraison (FCFA)</div>
+          <p>Vous réglerez en espèces directement au livreur Sahel Market lors de la réception de votre commande.</p>
+        `;
+      }
+    }
+
+    function buildQrCodeSvg(seed) {
+      let h = 0;
+      for (let i = 0; i < seed.length; i++) {
+        h = (h << 5) - h + seed.charCodeAt(i);
+        h |= 0;
+      }
+      let rects = '';
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const corner = (r < 3 && c < 3) || (r < 3 && c > 5) || (r > 5 && c < 3);
+          const bit = (Math.abs(h + r * 17 + c * 11) % 3) === 0;
+          if (corner || bit) {
+            rects += `<rect x="${c * 10 + 5}" y="${r * 10 + 5}" width="8" height="8" rx="1.5" fill="#111827" />`;
+          }
+        }
+      }
+      return `<svg viewBox="0 0 100 100" class="w-full h-full">${rects}</svg>`;
+    }
+
+    function processOrderCheckout(e) {
+      e.preventDefault();
+      const custName = document.getElementById('orderCustName').value.trim();
+      const custPhone = document.getElementById('orderCustPhone').value.trim();
+      const custCity = document.getElementById('orderCustCity').value;
+      const custAddress = document.getElementById('orderCustAddress').value.trim();
+      const custNote = document.getElementById('orderCustNote').value.trim();
+      const payMethod = document.querySelector('input[name="orderPaymentMethod"]:checked').value;
+      const customRef = document.getElementById('orderPayRefInput')?.value.trim();
+
+      const totals = getCartTotals();
+      const now = new Date();
+      const rand4 = Math.floor(1000 + Math.random() * 9000);
+      const orderNum = `#SM-${now.getFullYear()}-${rand4}`;
+      const payRef = customRef || `PAY-${Date.now().toString().slice(-7)}`;
+
+      const orderObj = {
+        orderNum,
+        timestamp: now.toLocaleDateString('fr-FR') + ' à ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
+        customer: { name: custName, phone: custPhone, city: custCity, address: custAddress, note: custNote },
+        payMethod,
+        payRef,
+        items: JSON.parse(JSON.stringify(appState.cart)),
+        subtotal: totals.subtotal,
+        shipping: totals.shipping,
+        total: totals.total
+      };
+
+      appState.orders.unshift(orderObj);
+      appState.cart = [];
+      saveUserListsToStorage();
+      renderCart();
+      closeCheckoutModal();
+      openReceiptModal(orderObj);
+    }
+
+    function openReceiptModal(order) {
+      document.getElementById('recNum').textContent = order.orderNum;
+      document.getElementById('recTimestamp').textContent = order.timestamp;
+      document.getElementById('recClientName').textContent = order.customer.name;
+      document.getElementById('recClientPhone').textContent = `Tél / WhatsApp : ${order.customer.phone}`;
+      document.getElementById('recClientAddress').textContent = `${order.customer.city} — ${order.customer.address}`;
+      document.getElementById('recClientNote').textContent = order.customer.note ? `Note : ${order.customer.note}` : '';
+      document.getElementById('recPayChannel').textContent = order.payMethod;
+      document.getElementById('recPayRef').textContent = order.payRef;
+
+      document.getElementById('recTableBody').innerHTML = order.items.map(item => `
+        <tr>
+          <td class="py-2.5 pr-2">
+            <div class="font-extrabold text-gray-900">${item.name}</div>
+            <div class="text-[11px] text-gray-500">${item.brand} (${item.variant})</div>
+          </td>
+          <td class="py-2.5 px-2 text-center font-bold">${item.qty}</td>
+          <td class="py-2.5 px-2 text-right text-gray-600">${formatFCFA(item.price)}</td>
+          <td class="py-2.5 pl-2 text-right font-black text-gray-900">${formatFCFA(item.price * item.qty)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('recSub').textContent = formatFCFA(order.subtotal);
+      document.getElementById('recShip').textContent = order.shipping === 0 ? 'Gratuit' : formatFCFA(order.shipping);
+      document.getElementById('recGrandTotal').textContent = formatFCFA(order.total);
+      document.getElementById('recQrBox').innerHTML = buildQrCodeSvg(order.orderNum);
+
+      const linesText = order.items.map(i => `• ${i.qty}x ${i.name} (${i.variant}) = ${formatFCFA(i.price * i.qty)}`).join('\n');
+      const waText =
+        `🧾 *REÇU DE COMMANDE SAHEL MARKET TCHAD*\n` +
+        `Commande : *${order.orderNum}*\n` +
+        `Date : ${order.timestamp}\n\n` +
+        `👤 *Client* : ${order.customer.name}\n` +
+        `📞 *Tél* : ${order.customer.phone}\n` +
+        `📍 *Livraison* : ${order.customer.city}, ${order.customer.address}\n` +
+        `💳 *Paiement* : ${order.payMethod} (Réf: ${order.payRef})\n\n` +
+        `🛍️ *Articles* :\n${linesText}\n\n` +
+        `💰 *TOTAL : ${formatFCFA(order.total)}*`;
+
+      document.getElementById('recWaDirectLink').href = `https://wa.me/23590347647?text=${encodeURIComponent(waText)}`;
+
+      const modal = document.getElementById('receiptModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReceiptModal() {
+      const modal = document.getElementById('receiptModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openOrdersHistoryModal() {
+      const body = document.getElementById('ordersHistoryBody');
+      if (appState.orders.length === 0) {
+        body.innerHTML = `<p class="text-center text-sm text-gray-500 py-8">Aucun reçu enregistré pour le moment.</p>`;
+      } else {
+        body.innerHTML = appState.orders.map((ord, idx) => `
+          <div class="p-3.5 rounded-xl border border-gray-200 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-black text-sm text-jumia-dark">${ord.orderNum}</div>
+              <p class="text-xs text-gray-500">${ord.timestamp} • ${ord.customer.city}</p>
+              <p class="text-xs font-black text-jumia-orange mt-1">${formatFCFA(ord.total)}</p>
+            </div>
+            <button type="button" onclick="closeOrdersHistoryModal(); openReceiptModal(appState.orders[${idx}]);" class="bg-jumia-dark hover:bg-jumia-orange text-white text-xs font-extrabold px-3.5 py-2 rounded-lg transition">
+              Ouvrir Reçu
+            </button>
+          </div>
+        `).join('');
+      }
+      const modal = document.getElementById('ordersHistoryModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrdersHistoryModal() {
+      const modal = document.getElementById('ordersHistoryModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleFloatingWaMenu() {
+      document.getElementById('floatingWaMenu').classList.toggle('hidden');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0', 'translate-y-2'), 2400);
+    }
+
+    // ==================== BOOTSTRAP INITIAL ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAllDataSafely();
+      updateTopBadges();
+      renderCategoryControls();
+      applyFilters();
+      renderCart();
+      renderHeroDots();
+      runHeroTypewriter();
+      startFlashTimer();
+    });
+  </script>
+</body>
+</html>
